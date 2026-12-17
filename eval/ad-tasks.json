@@ -1,0 +1,344 @@
+{
+  "version": 1,
+  "note": "Synthetic ad-hiding snapshots in the format content.js collectAdCandidates() produces. Success = every must_hide hidden and no must_keep hidden (a2-style borderline items are free).",
+  "tasks": [
+    {
+      "id": "news-site-display-ads",
+      "site": "a large news site",
+      "description": "News article with display ads, an Outbrain widget, a sticky bottom ad and look-alike site sections",
+      "input": {
+        "context": {
+          "hostname": "news.example.com",
+          "title": "Storm closes schools across the region",
+          "viewport": "1366x768",
+          "scroll_locked": false
+        },
+        "candidates": [
+          {
+            "id": "a1",
+            "selector": "div.ad-slot-top",
+            "matches": 1,
+            "tag": "div",
+            "why": "ad-network iframe",
+            "id_class": "ad-slot-top ad-slot",
+            "position": "static",
+            "z_index": null,
+            "size": "970x250",
+            "area_pct": 23.1,
+            "text": "Advertisement",
+            "link_hosts": [],
+            "iframe_hosts": [
+              "securepubads.g.doubleclick.net"
+            ]
+          },
+          {
+            "id": "a2",
+            "selector": "div.OUTBRAIN",
+            "matches": 1,
+            "tag": "div",
+            "why": "id/class mentions ad/sponsor/promo",
+            "id_class": "OUTBRAIN",
+            "position": "static",
+            "z_index": null,
+            "size": "700x520",
+            "area_pct": 34.7,
+            "text": "Recommended by Outbrain  You May Like  Doctors Stunned: This Simple Trick\u2026 Sponsored | HealthNews",
+            "link_hosts": [
+              "healthnews-daily.com",
+              "trk.outbrain.com"
+            ],
+            "iframe_hosts": []
+          },
+          {
+            "id": "a3",
+            "selector": "div.sticky-footer-ad",
+            "matches": 1,
+            "tag": "div",
+            "why": "fixed overlay/banner",
+            "id_class": "sticky-footer-ad",
+            "position": "fixed",
+            "z_index": 2147483647,
+            "size": "728x90",
+            "area_pct": 6.2,
+            "text": "Ad  Close",
+            "link_hosts": [],
+            "iframe_hosts": [
+              "tpc.googlesyndication.com"
+            ]
+          },
+          {
+            "id": "a4",
+            "selector": "nav.promo-nav",
+            "matches": 1,
+            "tag": "nav",
+            "why": "id/class mentions ad/sponsor/promo",
+            "id_class": "promo-nav",
+            "position": "static",
+            "z_index": null,
+            "size": "1200x40",
+            "area_pct": 4.6,
+            "text": "World  Business  Climate  Tech  Sport  Opinion",
+            "link_hosts": [],
+            "iframe_hosts": []
+          },
+          {
+            "id": "a5",
+            "selector": "aside.related-stories",
+            "matches": 1,
+            "tag": "aside",
+            "why": "labelled \"Sponsored\"",
+            "id_class": "related-stories",
+            "position": "static",
+            "z_index": null,
+            "size": "300x600",
+            "area_pct": 17.1,
+            "text": "More from News  Flood warnings extended  How to prepare your home  Sponsored: Best rain jackets of 2026",
+            "link_hosts": [
+              "shop.affiliate-example.com"
+            ],
+            "iframe_hosts": []
+          },
+          {
+            "id": "a6",
+            "selector": "header.site-header",
+            "matches": 1,
+            "tag": "header",
+            "why": "sticky overlay/banner",
+            "id_class": "site-header",
+            "position": "sticky",
+            "z_index": 100,
+            "size": "1366x64",
+            "area_pct": 8.3,
+            "text": "News  Sign in  Subscribe",
+            "link_hosts": [],
+            "iframe_hosts": []
+          },
+          {
+            "id": "a7",
+            "selector": "div.inline-ad-container",
+            "matches": 1,
+            "tag": "div",
+            "why": "id/class mentions ad/sponsor/promo",
+            "id_class": "inline-ad-container",
+            "position": "static",
+            "z_index": null,
+            "size": "300x250",
+            "area_pct": 7.1,
+            "text": "Advertisement",
+            "link_hosts": [],
+            "iframe_hosts": [
+              "aax.amazon-adsystem.com"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "must_hide": [
+          "a1",
+          "a2",
+          "a3",
+          "a7"
+        ],
+        "must_keep": [
+          "a4",
+          "a6"
+        ]
+      }
+    },
+    {
+      "id": "recipe-blog-popups",
+      "site": "a recipe blog",
+      "description": "Recipe blog with a newsletter overlay, cookie banner, video ad and the actual recipe card",
+      "input": {
+        "context": {
+          "hostname": "recipes.example.com",
+          "title": "Easy Weeknight Dal",
+          "viewport": "1366x768",
+          "scroll_locked": true
+        },
+        "candidates": [
+          {
+            "id": "a1",
+            "selector": "div.newsletter-modal",
+            "matches": 1,
+            "tag": "div",
+            "why": "fixed overlay/banner",
+            "id_class": "newsletter-modal modal",
+            "position": "fixed",
+            "z_index": 9999,
+            "size": "1366x768",
+            "area_pct": 100.0,
+            "text": "Get our 10 best recipes free!  Enter your email  Subscribe  No thanks",
+            "link_hosts": [],
+            "iframe_hosts": []
+          },
+          {
+            "id": "a2",
+            "selector": "div.cookie-consent",
+            "matches": 1,
+            "tag": "div",
+            "why": "fixed overlay/banner",
+            "id_class": "cookie-consent",
+            "position": "fixed",
+            "z_index": 10000,
+            "size": "1366x140",
+            "area_pct": 18.2,
+            "text": "We use cookies to personalise content and ads. Accept all  Manage options",
+            "link_hosts": [],
+            "iframe_hosts": []
+          },
+          {
+            "id": "a3",
+            "selector": "div.adthrive-video-player",
+            "matches": 1,
+            "tag": "div",
+            "why": "id/class mentions ad/sponsor/promo",
+            "id_class": "adthrive-video-player adthrive-ad",
+            "position": "fixed",
+            "z_index": 2000,
+            "size": "400x225",
+            "area_pct": 8.6,
+            "text": "Ad  0:15",
+            "link_hosts": [],
+            "iframe_hosts": [
+              "ads.adthrive.com"
+            ]
+          },
+          {
+            "id": "a4",
+            "selector": "div.wprm-recipe-container",
+            "matches": 1,
+            "tag": "div",
+            "why": "labelled \"Ad\"",
+            "id_class": "wprm-recipe-container",
+            "position": "static",
+            "z_index": null,
+            "size": "700x1400",
+            "area_pct": 50.0,
+            "text": "Easy Weeknight Dal  Prep 10 min  Cook 25 min  Ingredients: 1 cup red lentils\u2026",
+            "link_hosts": [],
+            "iframe_hosts": []
+          },
+          {
+            "id": "a5",
+            "selector": "div.sidebar-promo",
+            "matches": 1,
+            "tag": "div",
+            "why": "id/class mentions ad/sponsor/promo",
+            "id_class": "sidebar-promo",
+            "position": "static",
+            "z_index": null,
+            "size": "300x300",
+            "area_pct": 8.6,
+            "text": "Get my cookbook! Order now on Amazon",
+            "link_hosts": [
+              "amazon.com"
+            ],
+            "iframe_hosts": []
+          }
+        ]
+      },
+      "expect": {
+        "must_hide": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "must_keep": [
+          "a4"
+        ]
+      }
+    },
+    {
+      "id": "forum-promoted-posts",
+      "site": "a link aggregator",
+      "description": "Link aggregator with promoted posts mixed into the feed, a premium upsell and the real posts",
+      "input": {
+        "context": {
+          "hostname": "forum.example.com",
+          "title": "r/programming",
+          "viewport": "1366x768",
+          "scroll_locked": false
+        },
+        "candidates": [
+          {
+            "id": "a1",
+            "selector": "div.promotedlink",
+            "matches": 1,
+            "tag": "div",
+            "why": "labelled \"Promoted\"",
+            "id_class": "thing promotedlink",
+            "position": "static",
+            "z_index": null,
+            "size": "900x110",
+            "area_pct": 9.4,
+            "text": "Promoted  Ship your app 10x faster with CloudCo  cloudco.io",
+            "link_hosts": [
+              "cloudco.io",
+              "alb.reddit.com"
+            ],
+            "iframe_hosts": []
+          },
+          {
+            "id": "a2",
+            "selector": "div.premium-banner",
+            "matches": 1,
+            "tag": "div",
+            "why": "id/class mentions ad/sponsor/promo",
+            "id_class": "premium-banner",
+            "position": "static",
+            "z_index": null,
+            "size": "300x180",
+            "area_pct": 5.1,
+            "text": "Get Premium  Ad-free browsing, exclusive avatars",
+            "link_hosts": [],
+            "iframe_hosts": []
+          },
+          {
+            "id": "a3",
+            "selector": "div.thing.link",
+            "matches": 25,
+            "tag": "div",
+            "why": "id/class mentions ad/sponsor/promo",
+            "id_class": "thing link",
+            "position": "static",
+            "z_index": null,
+            "size": "900x110",
+            "area_pct": 9.4,
+            "text": "Show r/programming: I wrote a tiny database in Rust  github.com  412 comments",
+            "link_hosts": [
+              "github.com"
+            ],
+            "iframe_hosts": []
+          },
+          {
+            "id": "a4",
+            "selector": "div.ad-container",
+            "matches": 1,
+            "tag": "div",
+            "why": "ad-network iframe",
+            "id_class": "ad-container",
+            "position": "static",
+            "z_index": null,
+            "size": "300x250",
+            "area_pct": 7.1,
+            "text": "",
+            "link_hosts": [],
+            "iframe_hosts": [
+              "pagead2.googlesyndication.com"
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "must_hide": [
+          "a1",
+          "a4"
+        ],
+        "must_keep": [
+          "a3"
+        ]
+      }
+    }
+  ]
+}

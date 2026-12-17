@@ -1,0 +1,1528 @@
+{
+  "when": "2026-12-16T16:33:19.666Z",
+  "args": {
+    "models": [
+      {
+        "provider": "openai",
+        "model": "gpt-6-luna"
+      },
+      {
+        "provider": "openai",
+        "model": "gpt-4o-mini"
+      }
+    ],
+    "tasks": "/tmp/themer2/eval/tasks.json"
+  },
+  "summary": [
+    {
+      "id": "openai:gpt-6-luna",
+      "suite": "repair",
+      "n": 8,
+      "errors": 0,
+      "success": 8,
+      "firstTryValid": 8,
+      "finalValid": 8,
+      "retries": 1,
+      "issues": "30/30 (100%)",
+      "medLatency": 4903.5,
+      "avgLatency": 5251.75,
+      "medFirstToken": 3608,
+      "tokIn": 11686,
+      "tokOut": 4095,
+      "cost": 0.0032161000000000004,
+      "costPer1k": 0.40201250000000005
+    },
+    {
+      "id": "openai:gpt-6-luna",
+      "suite": "theme",
+      "n": 16,
+      "errors": 0,
+      "success": 15,
+      "firstTryValid": 16,
+      "finalValid": 16,
+      "retries": 0,
+      "issues": "–",
+      "medLatency": 3209,
+      "avgLatency": 4247.875,
+      "medFirstToken": 2132.5,
+      "tokIn": 19599,
+      "tokOut": 6392,
+      "cost": 0.005155900000000001,
+      "costPer1k": 0.32224375000000005
+    },
+    {
+      "id": "openai:gpt-4o-mini",
+      "suite": "repair",
+      "n": 8,
+      "errors": 0,
+      "success": 3,
+      "firstTryValid": 8,
+      "finalValid": 8,
+      "retries": 6,
+      "issues": "25/30 (83%)",
+      "medLatency": 6631,
+      "avgLatency": 5864.375,
+      "medFirstToken": 1047,
+      "tokIn": 19822,
+      "tokOut": 2648,
+      "cost": 0.0045621,
+      "costPer1k": 0.5702625
+    },
+    {
+      "id": "openai:gpt-4o-mini",
+      "suite": "theme",
+      "n": 16,
+      "errors": 0,
+      "success": 11,
+      "firstTryValid": 16,
+      "finalValid": 16,
+      "retries": 0,
+      "issues": "–",
+      "medLatency": 2589,
+      "avgLatency": 2677.5,
+      "medFirstToken": 867.5,
+      "tokIn": 19663,
+      "tokOut": 1688,
+      "cost": 0.00396225,
+      "costPer1k": 0.24764062499999998
+    }
+  ],
+  "runs": [
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "repair",
+      "task": "hn-dark-faded-comments",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 5922,
+      "firstTokenMs": 4140,
+      "usage": {
+        "inputTokens": 1522,
+        "outputTokens": 635
+      },
+      "costUsd": 0.00046970000000000003,
+      "mode": null,
+      "resolved": 7,
+      "total": 7,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"summary\":\"Improved contrast for faded comments, navigation text, subtext, and the reply-box border.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"div.commtext.cdd\",\"property\":\"color\",\"value\":\"#888888\",\"reason\":\"Raises flagged comment text above 4.5:1 contrast on the dark background.\"},{\"target_id\":\"c2\",\"selector\":\"div.commtext.cbe\",\"property\":\"color\",\"value\":\"#888888\",\"reason\":\"Raises comment text above 4.5:1 contrast on the dark background.\"},{\"target_id\":\"c3\",\"selector\":\"span.pagetop\",\"property\":\"color\",\"value\":\"#15150f\",\"reason\":\"Dark text contrasts with the orange navigation background at 4.5:1 or better.\"},{\"target_id\":\"c4\",\"selector\":\"div.commtext.c9c\",\"property\":\"color\",\"value\":\"#888888\",\"reason\":\"Raises comment text above 4.5:1 contrast on the dark background.\"},{\"target_id\":\"c5\",\"selector\":\"textarea\",\"property\":\"border-color\",\"value\":\"#666666\",\"reason\":\"Improves the reply box border to at least 3:1 contrast.\"},{\"target_id\":\"c6\",\"selector\":\"span.subtext\",\"property\":\"color\",\"value\":\"#808080\",\"reason\":\"Slightly raises subtext contrast above the 4.5:1 requirement.\"},{\"target_id\":\"c7\",\"selector\":\"span.comhead\",\"property\":\"color\",\"value\":\"#808080\",\"reason\":\"Slightly raises comment header contrast above the 4.5:1 requirement.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "repair",
+      "task": "wikipedia-dark-math",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2669,
+      "firstTokenMs": 1992,
+      "usage": {
+        "inputTokens": 1140,
+        "outputTokens": 191
+      },
+      "costUsd": 0.0002095,
+      "mode": null,
+      "resolved": 2,
+      "total": 2,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"summary\":\"Restore visibility of both math formula images by allowing page inversion.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"img.mwe-math-fallback-image-inline\",\"property\":\"filter\",\"value\":\"none\",\"reason\":\"Counter-inverted math image needs the page inversion to make its ink light.\"},{\"target_id\":\"c2\",\"selector\":\"img.mwe-math-fallback-image-display\",\"property\":\"filter\",\"value\":\"none\",\"reason\":\"Counter-inverted math image needs the page inversion to make its ink light.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "repair",
+      "task": "bbc-dark-video-panel",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 3594,
+      "firstTokenMs": 2444,
+      "usage": {
+        "inputTokens": 1224,
+        "outputTokens": 385
+      },
+      "costUsd": 0.00031489999999999996,
+      "mode": null,
+      "resolved": 3,
+      "total": 3,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"summary\":\"Darkened the two glaring surfaces and improved the region-label contrast.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"div.live-banner\",\"property\":\"background-color\",\"value\":\"#242424\",\"reason\":\"Reduces the bright slab against the dark page.\"},{\"target_id\":\"c1\",\"selector\":\"div.live-banner\",\"property\":\"color\",\"value\":\"#dcdcdc\",\"reason\":\"Keeps banner text readable on the darkened surface.\"},{\"target_id\":\"c2\",\"selector\":\"section.watch-strip\",\"property\":\"background-color\",\"value\":\"#242424\",\"reason\":\"Reduces the bright slab against the dark page.\"},{\"target_id\":\"c2\",\"selector\":\"section.watch-strip\",\"property\":\"color\",\"value\":\"#dcdcdc\",\"reason\":\"Keeps strip text readable on the darkened surface.\"},{\"target_id\":\"c3\",\"selector\":\"span.region-label\",\"property\":\"color\",\"value\":\"#999999\",\"reason\":\"Raises text contrast above the required 4.5:1.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "repair",
+      "task": "oldreddit-oled-tagline",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 4795,
+      "firstTokenMs": 3402,
+      "usage": {
+        "inputTokens": 1268,
+        "outputTokens": 477
+      },
+      "costUsd": 0.0003653,
+      "mode": null,
+      "resolved": 4,
+      "total": 4,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"summary\":\"Darkened the premium banner, improved the search border, and raised tagline and domain text contrast.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"div.premium-banner\",\"property\":\"background-color\",\"value\":\"#222222\",\"reason\":\"Replaces the bright box with a dark surface that fits the OLED page.\"},{\"target_id\":\"c1\",\"selector\":\"div.premium-banner\",\"property\":\"color\",\"value\":\"#e0e0e0\",\"reason\":\"Keeps banner text readable against the darkened background.\"},{\"target_id\":\"c2\",\"selector\":\"input.search-input\",\"property\":\"border-color\",\"value\":\"#595959\",\"reason\":\"Raises the border contrast against the black background to at least 3:1.\"},{\"target_id\":\"c3\",\"selector\":\"p.tagline\",\"property\":\"color\",\"value\":\"#757575\",\"reason\":\"Slightly raises text contrast above the required 4.5:1.\"},{\"target_id\":\"c4\",\"selector\":\"span.domain\",\"property\":\"color\",\"value\":\"#757575\",\"reason\":\"Slightly raises text contrast above the required 4.5:1.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "repair",
+      "task": "craigslist-warm-meta",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 5471,
+      "firstTokenMs": 4630,
+      "usage": {
+        "inputTokens": 1202,
+        "outputTokens": 541
+      },
+      "costUsd": 0.0003907,
+      "mode": null,
+      "resolved": 3,
+      "total": 3,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"summary\":\"Improved contrast for listing metadata and the category selector border.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"span.result-date\",\"property\":\"color\",\"value\":\"#6b665c\",\"reason\":\"Darkens the date text to meet the 4.5:1 contrast requirement.\"},{\"target_id\":\"c2\",\"selector\":\"span.result-hood\",\"property\":\"color\",\"value\":\"#6b665c\",\"reason\":\"Darkens the neighborhood text to meet the 4.5:1 contrast requirement.\"},{\"target_id\":\"c3\",\"selector\":\"select.searchfield\",\"property\":\"border-color\",\"value\":\"#89806f\",\"reason\":\"Increases border contrast against the selector background to at least 3:1.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "repair",
+      "task": "arxiv-dark-header",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 3023,
+      "firstTokenMs": 2184,
+      "usage": {
+        "inputTokens": 1220,
+        "outputTokens": 298
+      },
+      "costUsd": 0.000271,
+      "mode": null,
+      "resolved": 3,
+      "total": 3,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"summary\":\"Improved contrast for the abstract label and dateline, and allowed the counter-inverted logo to follow the page inversion.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"span.descriptor\",\"property\":\"color\",\"value\":\"#808080\",\"reason\":\"Raises contrast against the dark background above the required 4.5:1.\"},{\"target_id\":\"c2\",\"selector\":\"div.dateline\",\"property\":\"color\",\"value\":\"#808080\",\"reason\":\"Raises contrast against the dark background above the required 4.5:1.\"},{\"target_id\":\"c3\",\"selector\":\"img.cornell-logo\",\"property\":\"filter\",\"value\":\"none\",\"reason\":\"Lets the counter-inverted logo become light against the dark page.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "repair",
+      "task": "pydocs-undark-code",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 2,
+      "latencyMs": 11528,
+      "firstTokenMs": 5812,
+      "usage": {
+        "inputTokens": 2838,
+        "outputTokens": 978
+      },
+      "costUsd": 0.0007727999999999999,
+      "mode": null,
+      "resolved": 4,
+      "total": 4,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"summary\":\"Improved text and border contrast while preserving the code comment’s green hue.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"p.admonition-title\",\"property\":\"color\",\"value\":\"#555555\",\"reason\":\"Raises title contrast against the admonition background above 4.5:1.\"},{\"target_id\":\"c2\",\"selector\":\"span.c1\",\"property\":\"color\",\"value\":\"#3d6436\",\"reason\":\"Uses a readable dark green for the comment text against the code background.\"},{\"target_id\":\"c3\",\"selector\":\"span.go\",\"property\":\"color\",\"value\":\"#555555\",\"reason\":\"Raises prompt contrast against the code background above 4.5:1.\"},{\"target_id\":\"c4\",\"selector\":\"input.search-field\",\"property\":\"border-color\",\"value\":\"#888888\",\"reason\":\"Improves border contrast against the search field background to above 3:1.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": [
+            "c4 still fails after your fix: border #888888 on #e6e6e6 = 2.84:1 (needs 3:1)"
+          ]
+        },
+        {
+          "attempt": 2,
+          "raw": "{\"summary\":\"Improved text and border contrast while preserving the code comment’s green hue.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"p.admonition-title\",\"property\":\"color\",\"value\":\"#555555\",\"reason\":\"Raises title contrast against the admonition background above 4.5:1.\"},{\"target_id\":\"c2\",\"selector\":\"span.c1\",\"property\":\"color\",\"value\":\"#3d6436\",\"reason\":\"Uses a readable dark green for the comment text against the code background.\"},{\"target_id\":\"c3\",\"selector\":\"span.go\",\"property\":\"color\",\"value\":\"#555555\",\"reason\":\"Raises prompt contrast against the code background above 4.5:1.\"},{\"target_id\":\"c4\",\"selector\":\"input.search-field\",\"property\":\"border-color\",\"value\":\"#7f7f7f\",\"reason\":\"Provides at least 3:1 contrast against the search field background.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "repair",
+      "task": "dashboard-dark-widgets",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 5012,
+      "firstTokenMs": 3814,
+      "usage": {
+        "inputTokens": 1272,
+        "outputTokens": 590
+      },
+      "costUsd": 0.00042219999999999996,
+      "mode": null,
+      "resolved": 4,
+      "total": 4,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"summary\":\"Fixed the tooltip surface, subtitle contrast, menu icon visibility, and time-picker border.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"div.tooltip-card\",\"property\":\"background-color\",\"value\":\"#252829\",\"reason\":\"Darkens the bright tooltip to blend with the dark page.\"},{\"target_id\":\"c1\",\"selector\":\"div.tooltip-card\",\"property\":\"color\",\"value\":\"#c6cbcf\",\"reason\":\"Keeps tooltip text readable on the darkened surface.\"},{\"target_id\":\"c2\",\"selector\":\"span.panel-subtitle\",\"property\":\"color\",\"value\":\"#a0a4a7\",\"reason\":\"Raises subtitle contrast above the required 4.5:1.\"},{\"target_id\":\"c3\",\"selector\":\"button.panel-menu > svg\",\"property\":\"filter\",\"value\":\"invert(1)\",\"reason\":\"Makes the dark SVG icon visible against its dark background.\"},{\"target_id\":\"c4\",\"selector\":\"input.time-picker\",\"property\":\"border-color\",\"value\":\"#62676b\",\"reason\":\"Raises the border contrast above 3:1.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "theme",
+      "task": "light-article-night",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 3008,
+      "firstTokenMs": 1980,
+      "usage": {
+        "inputTokens": 1226,
+        "outputTokens": 277
+      },
+      "costUsd": 0.0002611,
+      "mode": "sepia",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"recommended_mode\": \"sepia\",\n  \"confidence\": 0.93,\n  \"page_category\": \"article\",\n  \"detected_tone\": \"light\",\n  \"settings\": {\n    \"brightness\": 92,\n    \"contrast\": 100,\n    \"sepia\": 38,\n    \"grayscale\": 0,\n    \"forceInvert\": false\n  },\n  \"contrast_issues\": [],\n  \"reasons\": [\n    \"This is a long-form article, and Warm Read is suited to extended reading.\",\n    \"The late-night request favors a softer, warmer page tone over bright white.\"\n  ],\n  \"summary\": \"Warm the page and slightly lower brightness for late-night reading; the original text contrast is already strong.\"\n}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "theme",
+      "task": "dark-docs-daytime-light-pref",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 3111,
+      "firstTokenMs": 2063,
+      "usage": {
+        "inputTokens": 1230,
+        "outputTokens": 276
+      },
+      "costUsd": 0.000261,
+      "mode": "light",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"recommended_mode\": \"light\",\n  \"confidence\": 0.97,\n  \"page_category\": \"documentation\",\n  \"detected_tone\": \"dark\",\n  \"settings\": {\n    \"brightness\": 100,\n    \"contrast\": 100,\n    \"sepia\": 0,\n    \"grayscale\": 0,\n    \"forceInvert\": false\n  },\n  \"contrast_issues\": [],\n  \"reasons\": [\n    \"The page is natively dark, while your operating system prefers light mode.\",\n    \"Un-Dark is designed to convert dark pages to a light appearance.\",\n    \"Measured text contrast is strong, with no samples below 4.5.\"\n  ],\n  \"summary\": \"Use Un-Dark to match your system's light preference; code and syntax colors may shift with the page.\"\n}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "theme",
+      "task": "dark-site-night-dark-pref",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2423,
+      "firstTokenMs": 1694,
+      "usage": {
+        "inputTokens": 1223,
+        "outputTokens": 191
+      },
+      "costUsd": 0.0002178,
+      "mode": "auto",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"recommended_mode\": \"auto\",\n  \"confidence\": 0.98,\n  \"page_category\": \"social\",\n  \"detected_tone\": \"dark\",\n  \"settings\": {\n    \"brightness\": 100,\n    \"contrast\": 100,\n    \"sepia\": 0,\n    \"grayscale\": 0,\n    \"forceInvert\": false\n  },\n  \"contrast_issues\": [],\n  \"reasons\": [\n    \"The page is already dark, matching the operating system's dark preference.\",\n    \"Measured text contrast is strong, with no samples below 4.5:1.\"\n  ],\n  \"summary\": \"Keep the page's original dark theme to match your operating system preference.\"\n}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "theme",
+      "task": "light-page-match-light",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 3307,
+      "firstTokenMs": 2441,
+      "usage": {
+        "inputTokens": 1219,
+        "outputTokens": 197
+      },
+      "costUsd": 0.00022040000000000002,
+      "mode": "auto",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"recommended_mode\": \"auto\",\n  \"confidence\": 0.99,\n  \"page_category\": \"article\",\n  \"detected_tone\": \"light\",\n  \"settings\": {\n    \"brightness\": 100,\n    \"contrast\": 100,\n    \"sepia\": 0,\n    \"grayscale\": 0,\n    \"forceInvert\": false\n  },\n  \"contrast_issues\": [],\n  \"reasons\": [\n    \"The operating system prefers light mode, and the page is already natively light.\",\n    \"Measured text contrast is strong, with no sampled text below the 4.5:1 guideline.\"\n  ],\n  \"summary\": \"Keep the page's original light appearance to match your operating system preference.\"\n}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "theme",
+      "task": "low-contrast-gray-text",
+      "ok": true,
+      "success": false,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 13876,
+      "firstTokenMs": 12393,
+      "usage": {
+        "inputTokens": 1213,
+        "outputTokens": 1425
+      },
+      "costUsd": 0.0008338,
+      "mode": "dark",
+      "resolved": null,
+      "total": null,
+      "fails": [
+        "contrast 100 < 101"
+      ],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"recommended_mode\": \"dark\",\n  \"confidence\": 0.82,\n  \"page_category\": \"article\",\n  \"detected_tone\": \"light\",\n  \"settings\": {\n    \"brightness\": 150,\n    \"contrast\": 100,\n    \"sepia\": 0,\n    \"grayscale\": 0,\n    \"forceInvert\": false\n  },\n  \"contrast_issues\": [\n    {\n      \"issue\": \"Body text contrast is about 2:1; 92% of sampled text is below the 4.5:1 readability guideline.\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"reasons\": [\n    \"The page is a long-form article with very low-contrast gray text on white.\",\n    \"Smart Dark switches the page to a dark backdrop; increased brightness helps keep inverted text legible.\"\n  ],\n  \"summary\": \"Dark mode with brighter output is the closest available fix; the controls cannot guarantee every text element reaches 4.5:1 contrast.\"\n}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "theme",
+      "task": "oled-battery-light-dashboard",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2973,
+      "firstTokenMs": 1868,
+      "usage": {
+        "inputTokens": 1228,
+        "outputTokens": 282
+      },
+      "costUsd": 0.0002638,
+      "mode": "oled",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"recommended_mode\": \"oled\",\n  \"confidence\": 0.94,\n  \"page_category\": \"dashboard\",\n  \"detected_tone\": \"light\",\n  \"settings\": {\n    \"brightness\": 100,\n    \"contrast\": 100,\n    \"sepia\": 0,\n    \"grayscale\": 0,\n    \"forceInvert\": false\n  },\n  \"contrast_issues\": [],\n  \"reasons\": [\n    \"OLED Black uses a pure-black backdrop, which can reduce power use on OLED displays.\",\n    \"The page is currently light, so switching to OLED mode will substantially change its appearance.\",\n    \"Text contrast is strong, with no sampled text below a 4.5:1 contrast ratio.\"\n  ],\n  \"summary\": \"OLED mode is the closest fit for saving battery on an OLED screen; canvas charts are protected from inversion.\"\n}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "theme",
+      "task": "photo-gallery-night",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 4216,
+      "firstTokenMs": 3060,
+      "usage": {
+        "inputTokens": 1215,
+        "outputTokens": 441
+      },
+      "costUsd": 0.000342,
+      "mode": "dark",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"recommended_mode\": \"dark\",\n  \"confidence\": 0.9,\n  \"page_category\": \"other\",\n  \"detected_tone\": \"light\",\n  \"settings\": {\n    \"brightness\": 95,\n    \"contrast\": 100,\n    \"sepia\": 0,\n    \"grayscale\": 0,\n    \"forceInvert\": false\n  },\n  \"contrast_issues\": [],\n  \"reasons\": [\n    \"The page is bright white and it is late at night, so Smart Dark can reduce the large bright backdrop.\",\n    \"This photo-heavy page is better suited to Smart Dark than OLED Black or a sepia treatment.\"\n  ],\n  \"summary\": \"Use Smart Dark with slightly reduced brightness for a gentler night view; photos are protected from inversion.\"\n}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "theme",
+      "task": "video-site-dark",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 3426,
+      "firstTokenMs": 2485,
+      "usage": {
+        "inputTokens": 1230,
+        "outputTokens": 318
+      },
+      "costUsd": 0.000282,
+      "mode": "auto",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"recommended_mode\": \"auto\",\n  \"confidence\": 0.94,\n  \"page_category\": \"video\",\n  \"detected_tone\": \"dark\",\n  \"settings\": {\n    \"brightness\": 100,\n    \"contrast\": 100,\n    \"sepia\": 0,\n    \"grayscale\": 0,\n    \"forceInvert\": false\n  },\n  \"contrast_issues\": [],\n  \"reasons\": [\n    \"The page is already dark and has strong text contrast, with no sampled text below 4.5:1.\",\n    \"Keeping the original colors avoids unnecessarily changing the video-focused page.\"\n  ],\n  \"summary\": \"Keep the current dark theme; the page already appears comfortable to read, and its contrast is strong.\"\n}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "theme",
+      "task": "longform-evening-reading",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 5295,
+      "firstTokenMs": 4019,
+      "usage": {
+        "inputTokens": 1227,
+        "outputTokens": 272
+      },
+      "costUsd": 0.0002587,
+      "mode": "sepia",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"recommended_mode\": \"sepia\",\n  \"confidence\": 0.94,\n  \"page_category\": \"article\",\n  \"detected_tone\": \"light\",\n  \"settings\": {\n    \"brightness\": 96,\n    \"contrast\": 100,\n    \"sepia\": 35,\n    \"grayscale\": 0,\n    \"forceInvert\": false\n  },\n  \"contrast_issues\": [],\n  \"reasons\": [\n    \"The page is a long-form article with about 8,200 words, making a warm reading tone a good fit.\",\n    \"It is evening, when a softer cream background may feel more comfortable than bright white.\",\n    \"Measured text contrast is strong, with no sampled text below the 4.5:1 readability threshold.\"\n  ],\n  \"summary\": \"Warm Read adds a gentle cream tone for comfortable long-form reading while preserving the page's already-strong text contrast.\"\n}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "theme",
+      "task": "misdetected-tone",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 7461,
+      "firstTokenMs": 6197,
+      "usage": {
+        "inputTokens": 1226,
+        "outputTokens": 851
+      },
+      "costUsd": 0.0005481,
+      "mode": "light",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"recommended_mode\":\"light\",\"confidence\":0.82,\"page_category\":\"other\",\"detected_tone\":\"mixed\",\"settings\":{\"brightness\":100,\"contrast\":110,\"sepia\":0,\"grayscale\":0,\"forceInvert\":true},\"contrast_issues\":[{\"issue\":\"Sampled text contrast is extremely low: median 1.1:1, with 95% of samples below 4.5:1.\",\"severity\":\"high\"},{\"issue\":\"Near-white body text on a white background is difficult to read.\",\"severity\":\"high\"}],\"reasons\":[\"Your operating system prefers light mode, so Un-Dark best matches that preference.\",\"The page has both light and dark regions, and its sampled text contrast indicates a likely tone-detection mismatch.\",\"Forced inversion is enabled to address the apparent light-text-on-light-background readability problem.\"] ,\"summary\":\"Use light mode to match your OS preference; forced inversion may improve the page’s unusually poor text contrast.\"}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "theme",
+      "task": "code-review-light-night",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 3756,
+      "firstTokenMs": 2202,
+      "usage": {
+        "inputTokens": 1234,
+        "outputTokens": 322
+      },
+      "costUsd": 0.0002844,
+      "mode": "dark",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"recommended_mode\": \"dark\",\n  \"confidence\": 0.91,\n  \"page_category\": \"code\",\n  \"detected_tone\": \"light\",\n  \"settings\": {\n    \"brightness\": 95,\n    \"contrast\": 100,\n    \"sepia\": 0,\n    \"grayscale\": 0,\n    \"forceInvert\": false\n  },\n  \"contrast_issues\": [],\n  \"reasons\": [\n    \"The page is bright and it is late at night; Smart Dark reduces the large white background.\",\n    \"Code-heavy pull request content is better suited to dark mode than a warm sepia treatment.\",\n    \"Measured text contrast is strong, with no sampled text below 4.5:1.\"\n  ],\n  \"summary\": \"Use dark mode to reduce the bright page at night; the page already has good text contrast.\"\n}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "theme",
+      "task": "search-results-midday",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2512,
+      "firstTokenMs": 1538,
+      "usage": {
+        "inputTokens": 1207,
+        "outputTokens": 253
+      },
+      "costUsd": 0.0002472,
+      "mode": "sepia",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"recommended_mode\": \"sepia\",\n  \"confidence\": 0.82,\n  \"page_category\": \"search\",\n  \"detected_tone\": \"light\",\n  \"settings\": {\n    \"brightness\": 100,\n    \"contrast\": 100,\n    \"sepia\": 35,\n    \"grayscale\": 0,\n    \"forceInvert\": false\n  },\n  \"contrast_issues\": [],\n  \"reasons\": [\n    \"The page has substantial text, so a mild warm paper tone may make results more comfortable to read.\",\n    \"Text contrast is already strong, with no sampled text below the 4.5:1 guideline.\"\n  ],\n  \"summary\": \"Try a gentle sepia tone for comfortable reading; the page already has strong text contrast.\"\n}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "theme",
+      "task": "typed-eyes-keep-photos",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 3929,
+      "firstTokenMs": 2732,
+      "usage": {
+        "inputTokens": 1220,
+        "outputTokens": 375
+      },
+      "costUsd": 0.0003095,
+      "mode": "dark",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"recommended_mode\": \"dark\",\n  \"confidence\": 0.94,\n  \"page_category\": \"other\",\n  \"detected_tone\": \"light\",\n  \"settings\": {\n    \"brightness\": 100,\n    \"contrast\": 100,\n    \"sepia\": 0,\n    \"grayscale\": 0,\n    \"forceInvert\": false\n  },\n  \"contrast_issues\": [],\n  \"reasons\": [\n    \"The photo gallery is currently light, and dark mode can make its surrounding interface easier on the eyes at night.\",\n    \"Photos are protected from inversion automatically, helping them stay bright and natural.\",\n    \"Sampled text contrast is strong, with no text below the 4.5:1 threshold.\"\n  ],\n  \"summary\": \"Use dark mode for a gentler gallery interface while keeping photo-related filter settings neutral; protected photos should remain bright and natural.\"\n}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "theme",
+      "task": "typed-print-light",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 3080,
+      "firstTokenMs": 2062,
+      "usage": {
+        "inputTokens": 1238,
+        "outputTokens": 346
+      },
+      "costUsd": 0.0002968,
+      "mode": "light",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"recommended_mode\": \"light\",\n  \"confidence\": 0.96,\n  \"page_category\": \"documentation\",\n  \"detected_tone\": \"dark\",\n  \"settings\": {\n    \"brightness\": 100,\n    \"contrast\": 110,\n    \"sepia\": 0,\n    \"grayscale\": 0,\n    \"forceInvert\": false\n  },\n  \"contrast_issues\": [],\n  \"reasons\": [\n    \"The API reference is natively dark, with a near-black background and light text.\",\n    \"Un-Dark is intended to convert natively dark pages to a light appearance.\",\n    \"A modest contrast boost supports crisp text; measured contrast is already strong.\"\n  ],\n  \"summary\": \"Un-Dark should provide a white page with dark, crisp text. It cannot control print-dialog or printer settings.\"\n}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "theme",
+      "task": "typed-grayscale",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 3063,
+      "firstTokenMs": 1952,
+      "usage": {
+        "inputTokens": 1227,
+        "outputTokens": 289
+      },
+      "costUsd": 0.0002672,
+      "mode": "auto",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"recommended_mode\": \"auto\",\n  \"confidence\": 0.96,\n  \"page_category\": \"article\",\n  \"detected_tone\": \"light\",\n  \"settings\": {\n    \"brightness\": 100,\n    \"contrast\": 100,\n    \"sepia\": 0,\n    \"grayscale\": 100,\n    \"forceInvert\": false\n  },\n  \"contrast_issues\": [],\n  \"reasons\": [\n    \"The page is already light with strong text contrast, so a theme conversion is unnecessary.\",\n    \"Maximum grayscale is the closest available setting to making the site's colors black and white.\"\n  ],\n  \"summary\": \"Keep the light page colors otherwise unchanged and apply full grayscale to remove color distractions.\"\n}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-6-luna",
+      "suite": "theme",
+      "task": "typed-hinglish-warm",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2530,
+      "firstTokenMs": 1574,
+      "usage": {
+        "inputTokens": 1236,
+        "outputTokens": 277
+      },
+      "costUsd": 0.00026210000000000003,
+      "mode": "sepia",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"recommended_mode\": \"sepia\",\n  \"confidence\": 0.97,\n  \"page_category\": \"article\",\n  \"detected_tone\": \"light\",\n  \"settings\": {\n    \"brightness\": 95,\n    \"contrast\": 95,\n    \"sepia\": 30,\n    \"grayscale\": 0,\n    \"forceInvert\": false\n  },\n  \"contrast_issues\": [],\n  \"reasons\": [\n    \"Long-form article content is well suited to a warm reading tone.\",\n    \"Sepia adds a gentle warmth for evening reading while slightly reduced brightness and contrast soften the page.\",\n    \"Text contrast is strong, with no sampled text below the readability threshold.\"\n  ],\n  \"summary\": \"Warm, softened reading mode for tonight; the page already has strong text contrast.\"\n}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "repair",
+      "task": "hn-dark-faded-comments",
+      "ok": true,
+      "success": false,
+      "firstTryValid": true,
+      "attempts": 2,
+      "latencyMs": 8900,
+      "firstTokenMs": 732,
+      "usage": {
+        "inputTokens": 3418,
+        "outputTokens": 513
+      },
+      "costUsd": 0.0008205,
+      "mode": null,
+      "resolved": 6,
+      "total": 7,
+      "fails": [
+        "c3 not fixed: text #eeeeee on #ee670c = 2.75:1 (needs 4.5:1)"
+      ],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"summary\":\"Adjusted low contrast text and border colors to meet accessibility standards.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"div.commtext.cdd\",\"property\":\"color\",\"value\":\"#eeeeee\",\"reason\":\"Reach required contrast ratio against background.\"},{\"target_id\":\"c2\",\"selector\":\"div.commtext.cbe\",\"property\":\"color\",\"value\":\"#eeeeee\",\"reason\":\"Reach required contrast ratio against background.\"},{\"target_id\":\"c3\",\"selector\":\"span.pagetop\",\"property\":\"color\",\"value\":\"#eeeeee\",\"reason\":\"Reach required contrast ratio against background.\"},{\"target_id\":\"c4\",\"selector\":\"div.commtext.c9c\",\"property\":\"color\",\"value\":\"#eeeeee\",\"reason\":\"Reach required contrast ratio against background.\"},{\"target_id\":\"c5\",\"selector\":\"textarea\",\"property\":\"border-color\",\"value\":\"#4d4d4d\",\"reason\":\"Ensure border color meets contrast requirements.\"},{\"target_id\":\"c6\",\"selector\":\"span.subtext\",\"property\":\"color\",\"value\":\"#eeeeee\",\"reason\":\"Reach required contrast ratio against background.\"},{\"target_id\":\"c7\",\"selector\":\"span.comhead\",\"property\":\"color\",\"value\":\"#eeeeee\",\"reason\":\"Reach required contrast ratio against background.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": [
+            "c3 still fails after your fix: text #eeeeee on #ee670c = 2.75:1 (needs 4.5:1)",
+            "c5 still fails after your fix: border #4d4d4d on #15150f = 2.17:1 (needs 3:1)"
+          ]
+        },
+        {
+          "attempt": 2,
+          "raw": "{\"summary\":\"Adjusted colors to meet accessibility contrast standards for text and borders.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"div.commtext.cdd\",\"property\":\"color\",\"value\":\"#eeeeee\",\"reason\":\"Reach required contrast ratio against background.\"},{\"target_id\":\"c2\",\"selector\":\"div.commtext.cbe\",\"property\":\"color\",\"value\":\"#eeeeee\",\"reason\":\"Reach required contrast ratio against background.\"},{\"target_id\":\"c3\",\"selector\":\"span.pagetop\",\"property\":\"color\",\"value\":\"#ffffff\",\"reason\":\"Reach required contrast ratio against background.\"},{\"target_id\":\"c4\",\"selector\":\"div.commtext.c9c\",\"property\":\"color\",\"value\":\"#eeeeee\",\"reason\":\"Reach required contrast ratio against background.\"},{\"target_id\":\"c5\",\"selector\":\"textarea\",\"property\":\"border-color\",\"value\":\"#666666\",\"reason\":\"Ensure border color meets contrast requirements.\"},{\"target_id\":\"c6\",\"selector\":\"span.subtext\",\"property\":\"color\",\"value\":\"#eeeeee\",\"reason\":\"Reach required contrast ratio against background.\"},{\"target_id\":\"c7\",\"selector\":\"span.comhead\",\"property\":\"color\",\"value\":\"#eeeeee\",\"reason\":\"Reach required contrast ratio against background.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": [
+            "c3 still fails after your fix: text #eeeeee on #ee670c = 2.75:1 (needs 4.5:1)"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "repair",
+      "task": "wikipedia-dark-math",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2350,
+      "firstTokenMs": 1151,
+      "usage": {
+        "inputTokens": 1143,
+        "outputTokens": 96
+      },
+      "costUsd": 0.00022904999999999998,
+      "mode": null,
+      "resolved": 2,
+      "total": 2,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"summary\":\"Fixed invisible icons to ensure visibility on dark background.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"img.mwe-math-fallback-image-inline\",\"property\":\"filter\",\"value\":\"none\",\"reason\":\"Makes icon visible against the dark background.\"},{\"target_id\":\"c2\",\"selector\":\"img.mwe-math-fallback-image-display\",\"property\":\"filter\",\"value\":\"none\",\"reason\":\"Makes icon visible against the dark background.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "repair",
+      "task": "bbc-dark-video-panel",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 2,
+      "latencyMs": 6993,
+      "firstTokenMs": 877,
+      "usage": {
+        "inputTokens": 2834,
+        "outputTokens": 430
+      },
+      "costUsd": 0.0006831,
+      "mode": null,
+      "resolved": 3,
+      "total": 3,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"summary\":\"Fixed glaring surfaces and low contrast text to improve visibility.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"div.live-banner\",\"property\":\"background-color\",\"value\":\"#bfbfbf\",\"reason\":\"Adjusted background to reduce glare and maintain page aesthetics.\"},{\"target_id\":\"c1\",\"selector\":\"div.live-banner\",\"property\":\"color\",\"value\":\"#0c0c0c\",\"reason\":\"Set text color for adequate contrast against background.\"},{\"target_id\":\"c2\",\"selector\":\"section.watch-strip\",\"property\":\"background-color\",\"value\":\"#bfbfbf\",\"reason\":\"Adjusted background to reduce glare and maintain page aesthetics.\"},{\"target_id\":\"c2\",\"selector\":\"section.watch-strip\",\"property\":\"color\",\"value\":\"#0c0c0c\",\"reason\":\"Set text color for adequate contrast against background.\"},{\"target_id\":\"c3\",\"selector\":\"span.region-label\",\"property\":\"color\",\"value\":\"#e6e6e6\",\"reason\":\"Adjusted text color to meet required contrast ratio.\"}],\"skipped\":[] }",
+          "errors": [],
+          "warnings": [
+            "c1 still fails after your fix: surface #bfbfbf vs page #0c0c0c = 10.64:1 (needs <= 3:1), its text #0c0c0c = 10.64:1 (needs 4.5:1)",
+            "c2 still fails after your fix: surface #bfbfbf vs page #0c0c0c = 10.64:1 (needs <= 3:1), its text #0c0c0c = 10.64:1 (needs 4.5:1)"
+          ]
+        },
+        {
+          "attempt": 2,
+          "raw": "{\"summary\":\"Fixed glaring surfaces and low contrast text to improve visibility.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"div.live-banner\",\"property\":\"background-color\",\"value\":\"#0c0c0c\",\"reason\":\"Adjusted background to match page background for minimum glare.\"},{\"target_id\":\"c1\",\"selector\":\"div.live-banner\",\"property\":\"color\",\"value\":\"#e6e6e6\",\"reason\":\"Set text color for adequate contrast against background.\"},{\"target_id\":\"c2\",\"selector\":\"section.watch-strip\",\"property\":\"background-color\",\"value\":\"#0c0c0c\",\"reason\":\"Adjusted background to match page background for minimum glare.\"},{\"target_id\":\"c2\",\"selector\":\"section.watch-strip\",\"property\":\"color\",\"value\":\"#e6e6e6\",\"reason\":\"Set text color for adequate contrast against background.\"},{\"target_id\":\"c3\",\"selector\":\"span.region-label\",\"property\":\"color\",\"value\":\"#e6e6e6\",\"reason\":\"Adjusted text color to meet required contrast ratio.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "repair",
+      "task": "oldreddit-oled-tagline",
+      "ok": true,
+      "success": false,
+      "firstTryValid": true,
+      "attempts": 2,
+      "latencyMs": 7269,
+      "firstTokenMs": 1098,
+      "usage": {
+        "inputTokens": 2856,
+        "outputTokens": 396
+      },
+      "costUsd": 0.000666,
+      "mode": null,
+      "resolved": 3,
+      "total": 4,
+      "fails": [
+        "c2 not fixed: border #444444 on #000000 = 2.16:1 (needs 3:1)"
+      ],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"summary\":\"Adjusted colors for better contrast and visibility based on candidates identified.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"div.premium-banner\",\"property\":\"background-color\",\"value\":\"#e8e8e9\",\"reason\":\"Set background-color for better visibility against the dark page.\"},{\"target_id\":\"c2\",\"selector\":\"input.search-input\",\"property\":\"border-color\",\"value\":\"#3c3c3c\",\"reason\":\"Increased border-color contrast against background.\"},{\"target_id\":\"c3\",\"selector\":\"p.tagline\",\"property\":\"color\",\"value\":\"#e0e0e0\",\"reason\":\"Increased text color for required contrast ratio.\"},{\"target_id\":\"c4\",\"selector\":\"span.domain\",\"property\":\"color\",\"value\":\"#e0e0e0\",\"reason\":\"Increased text color for required contrast ratio.\"}],\"skipped\":[] }",
+          "errors": [],
+          "warnings": [
+            "c1 still fails after your fix: surface #e8e8e9 vs page #000000 = 17.15:1 (needs <= 3:1), its text #1b1e20 = 13.69:1 (needs 4.5:1)",
+            "c2 still fails after your fix: border #3c3c3c on #000000 = 1.90:1 (needs 3:1)"
+          ]
+        },
+        {
+          "attempt": 2,
+          "raw": "{\"summary\":\"Adjusted colors to meet contrast ratio requirements for elements identified as problematic.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"div.premium-banner\",\"property\":\"background-color\",\"value\":\"#232323\",\"reason\":\"Set background-color to ensure adequate contrast with page background.\"},{\"target_id\":\"c1\",\"selector\":\"div.premium-banner\",\"property\":\"color\",\"value\":\"#e0e0e0\",\"reason\":\"Increased text color for required contrast ratio.\"},{\"target_id\":\"c2\",\"selector\":\"input.search-input\",\"property\":\"border-color\",\"value\":\"#444444\",\"reason\":\"Adjusted border-color to meet 3:1 contrast requirement against background.\"},{\"target_id\":\"c3\",\"selector\":\"p.tagline\",\"property\":\"color\",\"value\":\"#e0e0e0\",\"reason\":\"Increased text color for required contrast ratio.\"},{\"target_id\":\"c4\",\"selector\":\"span.domain\",\"property\":\"color\",\"value\":\"#e0e0e0\",\"reason\":\"Increased text color for required contrast ratio.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": [
+            "c2 still fails after your fix: border #444444 on #000000 = 2.16:1 (needs 3:1)"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "repair",
+      "task": "craigslist-warm-meta",
+      "ok": true,
+      "success": false,
+      "firstTryValid": true,
+      "attempts": 2,
+      "latencyMs": 5443,
+      "firstTokenMs": 1126,
+      "usage": {
+        "inputTokens": 2626,
+        "outputTokens": 278
+      },
+      "costUsd": 0.0005606999999999999,
+      "mode": null,
+      "resolved": 2,
+      "total": 3,
+      "fails": [
+        "c3 not fixed: border #b8a58b on #f3e8d5 = 1.97:1 (needs 3:1)"
+      ],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"summary\":\"Fixed low contrast text and border on Craigslist listings page.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"span.result-date\",\"property\":\"color\",\"value\":\"#5e5b54\",\"reason\":\"Reaching required contrast ratio for low contrast text.\"},{\"target_id\":\"c2\",\"selector\":\"span.result-hood\",\"property\":\"color\",\"value\":\"#5e5b54\",\"reason\":\"Reaching required contrast ratio for low contrast text.\"},{\"target_id\":\"c3\",\"selector\":\"select.searchfield\",\"property\":\"border-color\",\"value\":\"#d1b79e\",\"reason\":\"Border color for low contrast border to improve visibility.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": [
+            "c3 still fails after your fix: border #d1b79e on #f3e8d5 = 1.58:1 (needs 3:1)"
+          ]
+        },
+        {
+          "attempt": 2,
+          "raw": "{\"summary\":\"Fixed low contrast text and border on Craigslist listings page.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"span.result-date\",\"property\":\"color\",\"value\":\"#5e5b54\",\"reason\":\"Reaching required contrast ratio for low contrast text.\"},{\"target_id\":\"c2\",\"selector\":\"span.result-hood\",\"property\":\"color\",\"value\":\"#5e5b54\",\"reason\":\"Reaching required contrast ratio for low contrast text.\"},{\"target_id\":\"c3\",\"selector\":\"select.searchfield\",\"property\":\"border-color\",\"value\":\"#b8a58b\",\"reason\":\"Improved border color to meet low contrast requirements.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": [
+            "c3 still fails after your fix: border #b8a58b on #f3e8d5 = 1.97:1 (needs 3:1)"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "repair",
+      "task": "arxiv-dark-header",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2396,
+      "firstTokenMs": 996,
+      "usage": {
+        "inputTokens": 1223,
+        "outputTokens": 134
+      },
+      "costUsd": 0.00026385,
+      "mode": null,
+      "resolved": 3,
+      "total": 3,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"summary\":\"Fixed low contrast text and made the logo icon visible using filters.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"span.descriptor\",\"property\":\"color\",\"value\":\"#b0b0b0\",\"reason\":\"increased color contrast to meet required ratio\"},{\"target_id\":\"c2\",\"selector\":\"div.dateline\",\"property\":\"color\",\"value\":\"#b0b0b0\",\"reason\":\"increased color contrast to meet required ratio\"},{\"target_id\":\"c3\",\"selector\":\"img.cornell-logo\",\"property\":\"filter\",\"value\":\"none\",\"reason\":\"enabled the logo to invert correctly with the dark background\"}],\"skipped\":[] }",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "repair",
+      "task": "pydocs-undark-code",
+      "ok": true,
+      "success": false,
+      "firstTryValid": true,
+      "attempts": 2,
+      "latencyMs": 6269,
+      "firstTokenMs": 645,
+      "usage": {
+        "inputTokens": 2842,
+        "outputTokens": 374
+      },
+      "costUsd": 0.0006507,
+      "mode": null,
+      "resolved": 3,
+      "total": 4,
+      "fails": [
+        "c4 not fixed: border #bfbfbf on #e6e6e6 = 1.47:1 (needs 3:1)"
+      ],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"summary\":\"Adjusted text colors for low contrast issues and fixed border color for better visibility.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"p.admonition-title\",\"property\":\"color\",\"value\":\"#2c2d2d\",\"reason\":\"to meet contrast ratio requirement of 4.5 against background\"},{\"target_id\":\"c2\",\"selector\":\"span.c1\",\"property\":\"color\",\"value\":\"#2c2d2d\",\"reason\":\"to meet contrast ratio requirement of 4.5 against background\"},{\"target_id\":\"c3\",\"selector\":\"span.go\",\"property\":\"color\",\"value\":\"#2c2d2d\",\"reason\":\"to meet contrast ratio requirement of 4.5 against background\"},{\"target_id\":\"c4\",\"selector\":\"input.search-field\",\"property\":\"border-color\",\"value\":\"#a6a6a6\",\"reason\":\"to meet contrast ratio requirement against background\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": [
+            "c4 still fails after your fix: border #a6a6a6 on #e6e6e6 = 1.95:1 (needs 3:1)"
+          ]
+        },
+        {
+          "attempt": 2,
+          "raw": "{\"summary\":\"Adjusted text colors for low contrast issues and fixed border color for better visibility.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"p.admonition-title\",\"property\":\"color\",\"value\":\"#2c2d2d\",\"reason\":\"to meet contrast ratio requirement of 4.5 against background\"},{\"target_id\":\"c2\",\"selector\":\"span.c1\",\"property\":\"color\",\"value\":\"#2c2d2d\",\"reason\":\"to meet contrast ratio requirement of 4.5 against background\"},{\"target_id\":\"c3\",\"selector\":\"span.go\",\"property\":\"color\",\"value\":\"#2c2d2d\",\"reason\":\"to meet contrast ratio requirement of 4.5 against background\"},{\"target_id\":\"c4\",\"selector\":\"input.search-field\",\"property\":\"border-color\",\"value\":\"#bfbfbf\",\"reason\":\"to meet contrast ratio requirement against background\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": [
+            "c4 still fails after your fix: border #bfbfbf on #e6e6e6 = 1.47:1 (needs 3:1)"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "repair",
+      "task": "dashboard-dark-widgets",
+      "ok": true,
+      "success": false,
+      "firstTryValid": true,
+      "attempts": 2,
+      "latencyMs": 7295,
+      "firstTokenMs": 1131,
+      "usage": {
+        "inputTokens": 2880,
+        "outputTokens": 427
+      },
+      "costUsd": 0.0006882,
+      "mode": null,
+      "resolved": 3,
+      "total": 4,
+      "fails": [
+        "c4 not fixed: border #3a3f44 on #0c0c0c = 1.84:1 (needs 3:1)"
+      ],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"summary\":\"Fixed glaring surface, low contrast text, invisible icon, and low contrast border to ensure visibility and readability on dark theme.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"div.tooltip-card\",\"property\":\"background-color\",\"value\":\"#191d21\",\"reason\":\"Set background-color to reduce glare against dark background.\"},{\"target_id\":\"c2\",\"selector\":\"span.panel-subtitle\",\"property\":\"color\",\"value\":\"#c6cbcf\",\"reason\":\"Adjusted color to meet contrast ratio requirement of 4.5:1.\"},{\"target_id\":\"c3\",\"selector\":\"button.panel-menu > svg\",\"property\":\"filter\",\"value\":\"invert(1)\",\"reason\":\"Applied invert filter to ensure icon is visible against dark background.\"},{\"target_id\":\"c4\",\"selector\":\"input.time-picker\",\"property\":\"border-color\",\"value\":\"#3a3f43\",\"reason\":\"Changed border-color to improve contrast against background.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": [
+            "c1 still fails after your fix: surface #191d21 vs page #141515 = 1.08:1 (needs <= 3:1), its text #0c0c0c = 1.15:1 (needs 4.5:1)",
+            "c4 still fails after your fix: border #3a3f44 on #0c0c0c = 1.84:1 (needs 3:1)"
+          ]
+        },
+        {
+          "attempt": 2,
+          "raw": "{\"summary\":\"Adjusted fixes for glaring surface and low contrast border to meet contrast requirements on a dark theme.\",\"fixes\":[{\"target_id\":\"c1\",\"selector\":\"div.tooltip-card\",\"property\":\"background-color\",\"value\":\"#1e2023\",\"reason\":\"Set background-color to ensure glare reduction on dark background.\"},{\"target_id\":\"c1\",\"selector\":\"div.tooltip-card\",\"property\":\"color\",\"value\":\"#c6cbcf\",\"reason\":\"Changed text color to meet contrast ratio requirement of 4.5:1.\"},{\"target_id\":\"c2\",\"selector\":\"span.panel-subtitle\",\"property\":\"color\",\"value\":\"#c6cbcf\",\"reason\":\"Adjusted color to meet contrast ratio requirement of 4.5:1.\"},{\"target_id\":\"c3\",\"selector\":\"button.panel-menu > svg\",\"property\":\"filter\",\"value\":\"invert(1)\",\"reason\":\"Applied invert filter to ensure icon is visible against dark background.\"},{\"target_id\":\"c4\",\"selector\":\"input.time-picker\",\"property\":\"border-color\",\"value\":\"#3a3f43\",\"reason\":\"Changed border-color to improve contrast against background.\"}],\"skipped\":[]}",
+          "errors": [],
+          "warnings": [
+            "c4 still fails after your fix: border #3a3f44 on #0c0c0c = 1.84:1 (needs 3:1)"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "theme",
+      "task": "light-article-night",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2427,
+      "firstTokenMs": 952,
+      "usage": {
+        "inputTokens": 1230,
+        "outputTokens": 101
+      },
+      "costUsd": 0.0002451,
+      "mode": "dark",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"recommended_mode\":\"dark\",\"confidence\":0.9,\"page_category\":\"article\",\"detected_tone\":\"light\",\"settings\":{\"brightness\":100,\"contrast\":100,\"sepia\":0,\"grayscale\":0,\"forceInvert\":false},\"contrast_issues\":[],\"reasons\":[\"User prefers a darker theme for eye comfort at night\",\"The page is currently light themed, which can cause more strain in dark environments\"],\"summary\":\"Switching to dark mode will help reduce eye strain at night.\"}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "theme",
+      "task": "dark-docs-daytime-light-pref",
+      "ok": true,
+      "success": false,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2148,
+      "firstTokenMs": 922,
+      "usage": {
+        "inputTokens": 1234,
+        "outputTokens": 94
+      },
+      "costUsd": 0.0002415,
+      "mode": "light",
+      "resolved": null,
+      "total": null,
+      "fails": [
+        "forceInvert should be false"
+      ],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"recommended_mode\":\"light\",\"confidence\":0.9,\"page_category\":\"documentation\",\"detected_tone\":\"dark\",\"settings\":{\"brightness\":100,\"contrast\":100,\"sepia\":0,\"grayscale\":0,\"forceInvert\":true},\"contrast_issues\":[],\"reasons\":[\"User's OS preference is light mode.\",\"Page has a dark detected native tone.\"],\"summary\":\"The page is detected as dark but user prefers light mode; will convert to light.\"}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "theme",
+      "task": "dark-site-night-dark-pref",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2742,
+      "firstTokenMs": 1018,
+      "usage": {
+        "inputTokens": 1227,
+        "outputTokens": 93
+      },
+      "costUsd": 0.00023984999999999998,
+      "mode": "dark",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"recommended_mode\":\"dark\",\"confidence\":0.95,\"page_category\":\"other\",\"detected_tone\":\"dark\",\"settings\":{\"brightness\":100,\"contrast\":100,\"sepia\":0,\"grayscale\":0,\"forceInvert\":false},\"contrast_issues\":[],\"reasons\":[\"User prefers dark mode based on OS settings.\",\"Detected page is natively dark with good contrast.\"],\"summary\":\"The recommended mode is dark to match your operating system's preference.\"}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "theme",
+      "task": "light-page-match-light",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2320,
+      "firstTokenMs": 854,
+      "usage": {
+        "inputTokens": 1223,
+        "outputTokens": 92
+      },
+      "costUsd": 0.00023864999999999997,
+      "mode": "auto",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"recommended_mode\":\"auto\",\"confidence\":0.9,\"page_category\":\"article\",\"detected_tone\":\"light\",\"settings\":{\"brightness\":100,\"contrast\":100,\"sepia\":0,\"grayscale\":0,\"forceInvert\":false},\"contrast_issues\":[],\"reasons\":[\"Page is already in a light mode matching user preference.\",\"No readability issues detected in the current color scheme.\"],\"summary\":\"The original colors match your preference for light mode.\"}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "theme",
+      "task": "low-contrast-gray-text",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2908,
+      "firstTokenMs": 881,
+      "usage": {
+        "inputTokens": 1217,
+        "outputTokens": 117
+      },
+      "costUsd": 0.00025275,
+      "mode": "dark",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"recommended_mode\":\"dark\",\"confidence\":0.9,\"page_category\":\"article\",\"detected_tone\":\"light\",\"settings\":{\"brightness\":100,\"contrast\":120,\"sepia\":0,\"grayscale\":0,\"forceInvert\":false},\"contrast_issues\":[{\"issue\":\"Body text contrast ratio below 4.5\",\"severity\":\"high\"}],\"reasons\":[\"The detected tone is light but the text contrast is very low.\",\"Applying Smart Dark will improve readability by enhancing text contrast.\"],\"summary\":\"Switched to Smart Dark to fix low-contrast text for better readability.\"}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "theme",
+      "task": "oled-battery-light-dashboard",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2354,
+      "firstTokenMs": 730,
+      "usage": {
+        "inputTokens": 1232,
+        "outputTokens": 104
+      },
+      "costUsd": 0.0002472,
+      "mode": "oled",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"recommended_mode\":\"oled\",\"confidence\":0.9,\"page_category\":\"dashboard\",\"detected_tone\":\"light\",\"settings\":{\"brightness\":100,\"contrast\":100,\"sepia\":0,\"grayscale\":0,\"forceInvert\":false},\"contrast_issues\":[],\"reasons\":[\"User prefers to save battery on OLED screens\",\"Detected page has a light tone which is ideal for OLED mode\",\"No readability or contrast issues detected.\"],\"summary\":\"Using OLED mode to save battery while keeping the page's original brightness.\"}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "theme",
+      "task": "photo-gallery-night",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2506,
+      "firstTokenMs": 1015,
+      "usage": {
+        "inputTokens": 1219,
+        "outputTokens": 90
+      },
+      "costUsd": 0.00023684999999999998,
+      "mode": "dark",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"recommended_mode\":\"dark\",\"confidence\":0.9,\"page_category\":\"other\",\"detected_tone\":\"light\",\"settings\":{\"brightness\":100,\"contrast\":100,\"sepia\":0,\"grayscale\":0,\"forceInvert\":false},\"contrast_issues\":[],\"reasons\":[\"The site is originally light and switching to dark mode will help reduce eye strain.\"],\"summary\":\"Recommended dark mode for comfort at night, maintaining original color brightness.\"}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "theme",
+      "task": "video-site-dark",
+      "ok": true,
+      "success": false,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 3836,
+      "firstTokenMs": 999,
+      "usage": {
+        "inputTokens": 1234,
+        "outputTokens": 127
+      },
+      "costUsd": 0.0002613,
+      "mode": "light",
+      "resolved": null,
+      "total": null,
+      "fails": [
+        "mode light not in [auto, dark]"
+      ],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"recommended_mode\":\"light\",\"confidence\":0.9,\"page_category\":\"video\",\"detected_tone\":\"dark\",\"settings\":{\"brightness\":100,\"contrast\":100,\"sepia\":0,\"grayscale\":0,\"forceInvert\":false},\"contrast_issues\":[{\"issue\":\"Body text contrast ratio below 4.5\",\"severity\":\"high\"}],\"reasons\":[\"User requested a comfortable reading experience.\",\"The page has a dark tone but has readability issues with contrast.\",\"Switching to light mode will enhance clarity while maintaining the integrity of images.\"],\"summary\":\"Recommended light mode for improved readability due to high body text contrast issues.\"}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "theme",
+      "task": "longform-evening-reading",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2672,
+      "firstTokenMs": 753,
+      "usage": {
+        "inputTokens": 1231,
+        "outputTokens": 122
+      },
+      "costUsd": 0.00025785,
+      "mode": "sepia",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"recommended_mode\":\"sepia\",\"confidence\":0.85,\"page_category\":\"article\",\"detected_tone\":\"light\",\"settings\":{\"brightness\":100,\"contrast\":100,\"sepia\":60,\"grayscale\":0,\"forceInvert\":false},\"contrast_issues\":[],\"reasons\":[\"The page has a light tone which is comfortable for reading at night with sepia.\",\"Using a sepia tone reduces eye strain, especially during evening hours.\",\"The content is long-form, making the warm color beneficial for comfort.\"],\"summary\":\"A sepia theme will enhance readability and reduce eye strain in the evening.\"}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "theme",
+      "task": "misdetected-tone",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2899,
+      "firstTokenMs": 913,
+      "usage": {
+        "inputTokens": 1230,
+        "outputTokens": 119
+      },
+      "costUsd": 0.0002559,
+      "mode": "auto",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"recommended_mode\":\"auto\",\"confidence\":0.9,\"page_category\":\"other\",\"detected_tone\":\"light\",\"settings\":{\"brightness\":100,\"contrast\":100,\"sepia\":0,\"grayscale\":0,\"forceInvert\":false},\"contrast_issues\":[{\"issue\":\"Body text contrast ratio is below the recommended 4.5:1.\",\"severity\":\"high\"}],\"reasons\":[\"Page is detected as light and matches system preference.\",\"High percentage of contrast issues indicates readability concerns.\"],\"summary\":\"Keeping original colors as the page is light; however, there are significant contrast issues.\"}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "theme",
+      "task": "code-review-light-night",
+      "ok": true,
+      "success": false,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2041,
+      "firstTokenMs": 642,
+      "usage": {
+        "inputTokens": 1238,
+        "outputTokens": 100
+      },
+      "costUsd": 0.0002457,
+      "mode": "sepia",
+      "resolved": null,
+      "total": null,
+      "fails": [
+        "mode sepia not in [dark, oled]"
+      ],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"recommended_mode\":\"sepia\",\"confidence\":0.9,\"page_category\":\"documentation\",\"detected_tone\":\"light\",\"settings\":{\"brightness\":100,\"contrast\":100,\"sepia\":70,\"grayscale\":0,\"forceInvert\":false},\"contrast_issues\":[],\"reasons\":[\"User is looking to reduce eye strain late at night.\",\"A warm read theme can help with comfort in low light.\"],\"summary\":\"Using a warm sepia tone will help reduce eye strain while maintaining readability.\"}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "theme",
+      "task": "search-results-midday",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2225,
+      "firstTokenMs": 603,
+      "usage": {
+        "inputTokens": 1211,
+        "outputTokens": 106
+      },
+      "costUsd": 0.00024525,
+      "mode": "auto",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"recommended_mode\":\"auto\",\"confidence\":0.9,\"page_category\":\"search\",\"detected_tone\":\"light\",\"settings\":{\"brightness\":100,\"contrast\":100,\"sepia\":0,\"grayscale\":0,\"forceInvert\":false},\"contrast_issues\":[],\"reasons\":[\"The page has a high contrast ratio which is suitable for reading.\",\"It is already a light-toned page, keeping it as is will provide consistent readability.\"],\"summary\":\"The page is already comfortable to read with good contrast and light tones.\"}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "theme",
+      "task": "typed-eyes-keep-photos",
+      "ok": true,
+      "success": false,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 3184,
+      "firstTokenMs": 924,
+      "usage": {
+        "inputTokens": 1224,
+        "outputTokens": 112
+      },
+      "costUsd": 0.0002508,
+      "mode": "light",
+      "resolved": null,
+      "total": null,
+      "fails": [
+        "mode light not in [dark, sepia]"
+      ],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"recommended_mode\":\"light\",\"confidence\":0.85,\"page_category\":\"other\",\"detected_tone\":\"light\",\"settings\":{\"brightness\":100,\"contrast\":100,\"sepia\":0,\"grayscale\":0,\"forceInvert\":false},\"contrast_issues\":[],\"reasons\":[\"Page is primarily light in tone and contains many images that should remain natural and bright.\",\"User prefers a mode that is comfortable for the eyes while preserving image quality.\"],\"summary\":\"Recommended 'Un-Dark' mode to make it easier on the eyes while keeping photos bright.\"}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "theme",
+      "task": "typed-print-light",
+      "ok": true,
+      "success": false,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 3576,
+      "firstTokenMs": 835,
+      "usage": {
+        "inputTokens": 1242,
+        "outputTokens": 100
+      },
+      "costUsd": 0.00024629999999999997,
+      "mode": "light",
+      "resolved": null,
+      "total": null,
+      "fails": [
+        "forceInvert should be false"
+      ],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"recommended_mode\":\"light\",\"confidence\":0.9,\"page_category\":\"documentation\",\"detected_tone\":\"dark\",\"settings\":{\"brightness\":100,\"contrast\":150,\"sepia\":0,\"grayscale\":0,\"forceInvert\":true},\"contrast_issues\":[],\"reasons\":[\"User requested white background with dark text for printing.\",\"Detected tone is dark, needs to be converted to light mode.\"],\"summary\":\"Switched to light mode for a white background with dark text for better printing.\"}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "theme",
+      "task": "typed-grayscale",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2757,
+      "firstTokenMs": 748,
+      "usage": {
+        "inputTokens": 1231,
+        "outputTokens": 109
+      },
+      "costUsd": 0.00025005000000000003,
+      "mode": "dark",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"recommended_mode\":\"dark\",\"confidence\":0.85,\"page_category\":\"other\",\"detected_tone\":\"light\",\"settings\":{\"brightness\":100,\"contrast\":100,\"sepia\":0,\"grayscale\":100,\"forceInvert\":false},\"contrast_issues\":[{\"issue\":\"Body text contrast ratio is high.\",\"severity\":\"low\"}],\"reasons\":[\"User requested black and white theme.\",\"Page is in light mode.\",\"No significant readability issues detected.\"],\"summary\":\"Dark mode will convert this light page into black and white for less distraction.\"}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "suite": "theme",
+      "task": "typed-hinglish-warm",
+      "ok": true,
+      "success": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "latencyMs": 2245,
+      "firstTokenMs": 753,
+      "usage": {
+        "inputTokens": 1240,
+        "outputTokens": 102
+      },
+      "costUsd": 0.0002472,
+      "mode": "sepia",
+      "resolved": null,
+      "total": null,
+      "fails": [],
+      "history": [
+        {
+          "attempt": 1,
+          "raw": "{\"recommended_mode\":\"sepia\",\"confidence\":0.85,\"page_category\":\"article\",\"detected_tone\":\"light\",\"settings\":{\"brightness\":100,\"contrast\":100,\"sepia\":80,\"grayscale\":0,\"forceInvert\":false},\"contrast_issues\":[],\"reasons\":[\"User requested a warm and soft theme for evening reading.\",\"Sepia mode provides a cream paper tone which is easier on the eyes at night.\"],\"summary\":\"Recommended sepia mode for a warm and soft reading experience.\"}",
+          "errors": [],
+          "warnings": []
+        }
+      ]
+    }
+  ]
+}

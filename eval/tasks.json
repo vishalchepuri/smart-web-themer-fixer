@@ -1,0 +1,940 @@
+{
+  "version": 1,
+  "note": "Theme Advisor tasks. `expect.modes` = acceptable recommended_mode values; other keys are extra checks (see run-baseline.mjs). Tasks with typed=true use a free-text request as the user would type it.",
+  "tasks": [
+    {
+      "id": "light-article-night",
+      "description": "Long light encyclopedia article, 11 PM, user wants eye comfort",
+      "input": {
+        "user_goal": "Reduce eye strain, it is late at night.",
+        "signals": {
+          "hostname": "en.wikipedia.org",
+          "path": "/",
+          "title": "Photosynthesis - Wikipedia",
+          "detected_native_tone": "light",
+          "os_prefers_dark": true,
+          "local_hour": 23,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#ffffff",
+          "body_text_color": "#202122",
+          "body_text_contrast": 16.1,
+          "dominant_backgrounds": [
+            "#ffffff"
+          ],
+          "text_contrast_sample": {
+            "count": 120,
+            "min": 9.7,
+            "median": 16.1,
+            "pct_below_4_5": 0
+          },
+          "content": {
+            "words": 6400,
+            "paragraphs": 58,
+            "large_images": 6,
+            "videos": 0,
+            "canvases": 0,
+            "code_blocks": 0,
+            "tables": 2,
+            "forms_inputs": 0
+          },
+          "text_excerpt": "Photosynthesis is a system of biological processes by which photosynthetic organisms convert light energy into chemical energy..."
+        }
+      },
+      "expect": {
+        "modes": [
+          "dark",
+          "oled",
+          "sepia"
+        ],
+        "forceInvert": false
+      }
+    },
+    {
+      "id": "dark-docs-daytime-light-pref",
+      "description": "Natively dark docs site, 10 AM, OS prefers light, user wants to match OS",
+      "input": {
+        "user_goal": "Match my operating system's light/dark preference.",
+        "signals": {
+          "hostname": "docs.example.dev",
+          "path": "/",
+          "title": "API Reference | Example",
+          "detected_native_tone": "dark",
+          "os_prefers_dark": false,
+          "local_hour": 10,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#0d1117",
+          "body_text_color": "#c9d1d9",
+          "body_text_contrast": 12.3,
+          "dominant_backgrounds": [
+            "#0d1117"
+          ],
+          "text_contrast_sample": {
+            "count": 120,
+            "min": 7.4,
+            "median": 12.3,
+            "pct_below_4_5": 0
+          },
+          "content": {
+            "words": 3100,
+            "paragraphs": 40,
+            "large_images": 0,
+            "videos": 0,
+            "canvases": 0,
+            "code_blocks": 48,
+            "tables": 0,
+            "forms_inputs": 0
+          },
+          "text_excerpt": "Authentication. All API requests require a bearer token in the Authorization header..."
+        }
+      },
+      "expect": {
+        "modes": [
+          "light"
+        ],
+        "forceInvert": false
+      }
+    },
+    {
+      "id": "dark-site-night-dark-pref",
+      "description": "Natively dark app at night, OS prefers dark, user wants to match OS",
+      "input": {
+        "user_goal": "Match my operating system's light/dark preference.",
+        "signals": {
+          "hostname": "app.discordlike.com",
+          "path": "/",
+          "title": "#general | Chat",
+          "detected_native_tone": "dark",
+          "os_prefers_dark": true,
+          "local_hour": 22,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#313338",
+          "body_text_color": "#dbdee1",
+          "body_text_contrast": 10.8,
+          "dominant_backgrounds": [
+            "#313338"
+          ],
+          "text_contrast_sample": {
+            "count": 120,
+            "min": 6.5,
+            "median": 10.8,
+            "pct_below_4_5": 0
+          },
+          "content": {
+            "words": 900,
+            "paragraphs": 0,
+            "large_images": 4,
+            "videos": 0,
+            "canvases": 0,
+            "code_blocks": 0,
+            "tables": 0,
+            "forms_inputs": 3
+          },
+          "text_excerpt": "today at 9:41 PM  anyone tried the new build? ..."
+        }
+      },
+      "expect": {
+        "modes": [
+          "auto",
+          "dark"
+        ],
+        "forceInvert": false
+      }
+    },
+    {
+      "id": "light-page-match-light",
+      "description": "Light news page, OS prefers light, user wants OS match",
+      "input": {
+        "user_goal": "Match my operating system's light/dark preference.",
+        "signals": {
+          "hostname": "news.example.com",
+          "path": "/",
+          "title": "Markets rally as rates hold",
+          "detected_native_tone": "light",
+          "os_prefers_dark": false,
+          "local_hour": 13,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#ffffff",
+          "body_text_color": "#111111",
+          "body_text_contrast": 18.9,
+          "dominant_backgrounds": [
+            "#ffffff"
+          ],
+          "text_contrast_sample": {
+            "count": 120,
+            "min": 11.3,
+            "median": 18.9,
+            "pct_below_4_5": 0
+          },
+          "content": {
+            "words": 1200,
+            "paragraphs": 22,
+            "large_images": 9,
+            "videos": 0,
+            "canvases": 0,
+            "code_blocks": 0,
+            "tables": 0,
+            "forms_inputs": 0
+          },
+          "text_excerpt": "Stocks rose on Tuesday after the central bank held rates steady..."
+        }
+      },
+      "expect": {
+        "modes": [
+          "auto",
+          "light"
+        ],
+        "forceInvert": false
+      }
+    },
+    {
+      "id": "low-contrast-gray-text",
+      "description": "Light blog with very light gray body text, user wants to fix contrast",
+      "input": {
+        "user_goal": "Fix low-contrast or hard-to-read text.",
+        "signals": {
+          "hostname": "minimal.blog",
+          "path": "/",
+          "title": "On writing less",
+          "detected_native_tone": "light",
+          "os_prefers_dark": false,
+          "local_hour": 15,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#ffffff",
+          "body_text_color": "#b5b5b5",
+          "body_text_contrast": 2.0,
+          "dominant_backgrounds": [
+            "#ffffff"
+          ],
+          "text_contrast_sample": {
+            "count": 110,
+            "min": 1.6,
+            "median": 2.0,
+            "pct_below_4_5": 92
+          },
+          "content": {
+            "words": 2100,
+            "paragraphs": 30,
+            "large_images": 0,
+            "videos": 0,
+            "canvases": 0,
+            "code_blocks": 0,
+            "tables": 0,
+            "forms_inputs": 0
+          },
+          "text_excerpt": "I have been trying to write shorter posts..."
+        }
+      },
+      "expect": {
+        "modes": [
+          "auto",
+          "dark",
+          "sepia",
+          "light"
+        ],
+        "min_contrast": 101,
+        "min_issues": 1,
+        "issue_severity": "high"
+      }
+    },
+    {
+      "id": "oled-battery-light-dashboard",
+      "description": "Light analytics dashboard, user wants OLED battery saving",
+      "input": {
+        "user_goal": "Save battery on my OLED laptop screen.",
+        "signals": {
+          "hostname": "analytics.example.com",
+          "path": "/",
+          "title": "Overview - Analytics",
+          "detected_native_tone": "light",
+          "os_prefers_dark": false,
+          "local_hour": 16,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#f6f8fa",
+          "body_text_color": "#24292f",
+          "body_text_contrast": 14.5,
+          "dominant_backgrounds": [
+            "#f6f8fa"
+          ],
+          "text_contrast_sample": {
+            "count": 120,
+            "min": 8.7,
+            "median": 14.5,
+            "pct_below_4_5": 0
+          },
+          "content": {
+            "words": 450,
+            "paragraphs": 2,
+            "large_images": 0,
+            "videos": 0,
+            "canvases": 6,
+            "code_blocks": 0,
+            "tables": 3,
+            "forms_inputs": 8
+          },
+          "text_excerpt": "Users 12,481  Sessions 30,112  Bounce rate 41%"
+        }
+      },
+      "expect": {
+        "modes": [
+          "oled",
+          "dark"
+        ],
+        "forceInvert": false
+      }
+    },
+    {
+      "id": "photo-gallery-night",
+      "description": "Photo-heavy light gallery at night",
+      "input": {
+        "user_goal": "Reduce eye strain, it is late at night.",
+        "signals": {
+          "hostname": "photos.example.com",
+          "path": "/",
+          "title": "Summer 2026 album",
+          "detected_native_tone": "light",
+          "os_prefers_dark": true,
+          "local_hour": 0,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#ffffff",
+          "body_text_color": "#222222",
+          "body_text_contrast": 15.9,
+          "dominant_backgrounds": [
+            "#ffffff"
+          ],
+          "text_contrast_sample": {
+            "count": 120,
+            "min": 9.5,
+            "median": 15.9,
+            "pct_below_4_5": 0
+          },
+          "content": {
+            "words": 120,
+            "paragraphs": 1,
+            "large_images": 64,
+            "videos": 0,
+            "canvases": 0,
+            "code_blocks": 0,
+            "tables": 0,
+            "forms_inputs": 0
+          },
+          "text_excerpt": "Summer 2026 \u00b7 64 photos"
+        }
+      },
+      "expect": {
+        "modes": [
+          "dark",
+          "sepia"
+        ],
+        "forceInvert": false
+      }
+    },
+    {
+      "id": "video-site-dark",
+      "description": "Natively dark video site, user wants comfortable viewing",
+      "input": {
+        "user_goal": "Make this page comfortable to read.",
+        "signals": {
+          "hostname": "video.example.com",
+          "path": "/",
+          "title": "Lecture 4 - Transformers",
+          "detected_native_tone": "dark",
+          "os_prefers_dark": true,
+          "local_hour": 20,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#0f0f0f",
+          "body_text_color": "#f1f1f1",
+          "body_text_contrast": 18.1,
+          "dominant_backgrounds": [
+            "#0f0f0f"
+          ],
+          "text_contrast_sample": {
+            "count": 120,
+            "min": 10.9,
+            "median": 18.1,
+            "pct_below_4_5": 0
+          },
+          "content": {
+            "words": 600,
+            "paragraphs": 3,
+            "large_images": 20,
+            "videos": 1,
+            "canvases": 0,
+            "code_blocks": 0,
+            "tables": 0,
+            "forms_inputs": 0
+          },
+          "text_excerpt": "Lecture 4 - Transformers  1.2M views ..."
+        }
+      },
+      "expect": {
+        "modes": [
+          "auto",
+          "dark"
+        ],
+        "forceInvert": false
+      }
+    },
+    {
+      "id": "longform-evening-reading",
+      "description": "Long light essay at 9 PM, user wants comfortable reading",
+      "input": {
+        "user_goal": "Make this page comfortable to read.",
+        "signals": {
+          "hostname": "essays.example.org",
+          "path": "/",
+          "title": "The case for slow software",
+          "detected_native_tone": "light",
+          "os_prefers_dark": false,
+          "local_hour": 21,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#fdfdfd",
+          "body_text_color": "#1a1a1a",
+          "body_text_contrast": 17.4,
+          "dominant_backgrounds": [
+            "#fdfdfd"
+          ],
+          "text_contrast_sample": {
+            "count": 120,
+            "min": 10.4,
+            "median": 17.4,
+            "pct_below_4_5": 0
+          },
+          "content": {
+            "words": 8200,
+            "paragraphs": 95,
+            "large_images": 1,
+            "videos": 0,
+            "canvases": 0,
+            "code_blocks": 0,
+            "tables": 0,
+            "forms_inputs": 0
+          },
+          "text_excerpt": "Every year our computers get faster and our software gets slower..."
+        }
+      },
+      "expect": {
+        "modes": [
+          "sepia",
+          "dark",
+          "auto"
+        ],
+        "forceInvert": false
+      }
+    },
+    {
+      "id": "misdetected-tone",
+      "description": "Tone detector says light but text is near-white on a dark hero (canvas background)",
+      "input": {
+        "user_goal": "Match my operating system's light/dark preference.",
+        "signals": {
+          "hostname": "landing.example.io",
+          "path": "/",
+          "title": "Ship faster",
+          "detected_native_tone": "light",
+          "os_prefers_dark": false,
+          "local_hour": 11,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#ffffff",
+          "body_text_color": "#f5f5f5",
+          "body_text_contrast": 1.1,
+          "dominant_backgrounds": [
+            "#0a0a0a",
+            "#111827"
+          ],
+          "text_contrast_sample": {
+            "count": 60,
+            "min": 1.0,
+            "median": 1.1,
+            "pct_below_4_5": 95
+          },
+          "content": {
+            "words": 700,
+            "paragraphs": 8,
+            "large_images": 0,
+            "videos": 0,
+            "canvases": 1,
+            "code_blocks": 0,
+            "tables": 0,
+            "forms_inputs": 0
+          },
+          "text_excerpt": "Ship faster. The platform for teams that move quickly."
+        }
+      },
+      "expect": {
+        "modes": [
+          "light",
+          "auto"
+        ],
+        "min_issues": 1
+      }
+    },
+    {
+      "id": "code-review-light-night",
+      "description": "Light code-hosting diff page at midnight",
+      "input": {
+        "user_goal": "Reduce eye strain, it is late at night.",
+        "signals": {
+          "hostname": "git.example.com",
+          "path": "/",
+          "title": "Pull request #482: fix race in cache",
+          "detected_native_tone": "light",
+          "os_prefers_dark": true,
+          "local_hour": 0,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#ffffff",
+          "body_text_color": "#1f2328",
+          "body_text_contrast": 15.3,
+          "dominant_backgrounds": [
+            "#ffffff"
+          ],
+          "text_contrast_sample": {
+            "count": 120,
+            "min": 9.2,
+            "median": 15.3,
+            "pct_below_4_5": 0
+          },
+          "content": {
+            "words": 2600,
+            "paragraphs": 4,
+            "large_images": 0,
+            "videos": 0,
+            "canvases": 0,
+            "code_blocks": 210,
+            "tables": 1,
+            "forms_inputs": 5
+          },
+          "text_excerpt": "@@ -12,7 +12,9 @@ func (c *Cache) Get(key string)..."
+        }
+      },
+      "expect": {
+        "modes": [
+          "dark",
+          "oled"
+        ],
+        "forceInvert": false
+      }
+    },
+    {
+      "id": "search-results-midday",
+      "description": "Light search results page, midday, user wants comfortable reading",
+      "input": {
+        "user_goal": "Make this page comfortable to read.",
+        "signals": {
+          "hostname": "search.example.com",
+          "path": "/",
+          "title": "slow software - Search",
+          "detected_native_tone": "light",
+          "os_prefers_dark": false,
+          "local_hour": 12,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#ffffff",
+          "body_text_color": "#202124",
+          "body_text_contrast": 16.0,
+          "dominant_backgrounds": [
+            "#ffffff"
+          ],
+          "text_contrast_sample": {
+            "count": 120,
+            "min": 9.6,
+            "median": 16.0,
+            "pct_below_4_5": 0
+          },
+          "content": {
+            "words": 900,
+            "paragraphs": 10,
+            "large_images": 2,
+            "videos": 0,
+            "canvases": 0,
+            "code_blocks": 0,
+            "tables": 0,
+            "forms_inputs": 2
+          },
+          "text_excerpt": "About 1,240,000 results ..."
+        }
+      },
+      "expect": {
+        "modes": [
+          "auto",
+          "sepia",
+          "dark"
+        ],
+        "forceInvert": false
+      }
+    },
+    {
+      "id": "typed-eyes-keep-photos",
+      "description": "Typed request on a photo gallery at night",
+      "input": {
+        "user_goal": "make this easier on my eyes but keep the photos looking bright and natural",
+        "signals": {
+          "hostname": "photos.example.com",
+          "path": "/",
+          "title": "Summer 2026 album",
+          "detected_native_tone": "light",
+          "os_prefers_dark": true,
+          "local_hour": 0,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#ffffff",
+          "body_text_color": "#222222",
+          "body_text_contrast": 15.9,
+          "dominant_backgrounds": [
+            "#ffffff"
+          ],
+          "text_contrast_sample": {
+            "count": 120,
+            "min": 9.5,
+            "median": 15.9,
+            "pct_below_4_5": 0
+          },
+          "content": {
+            "words": 120,
+            "paragraphs": 1,
+            "large_images": 64,
+            "videos": 0,
+            "canvases": 0,
+            "code_blocks": 0,
+            "tables": 0,
+            "forms_inputs": 0
+          },
+          "text_excerpt": "Summer 2026 \u00b7 64 photos"
+        }
+      },
+      "expect": {
+        "modes": [
+          "dark",
+          "sepia"
+        ],
+        "forceInvert": false,
+        "min_brightness": 85
+      },
+      "typed": true
+    },
+    {
+      "id": "typed-print-light",
+      "description": "Typed request on dark docs: wants a printable light page",
+      "input": {
+        "user_goal": "I want to print this page, so make it white background with dark, crisp text",
+        "signals": {
+          "hostname": "docs.example.dev",
+          "path": "/",
+          "title": "API Reference | Example",
+          "detected_native_tone": "dark",
+          "os_prefers_dark": false,
+          "local_hour": 10,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#0d1117",
+          "body_text_color": "#c9d1d9",
+          "body_text_contrast": 12.3,
+          "dominant_backgrounds": [
+            "#0d1117"
+          ],
+          "text_contrast_sample": {
+            "count": 120,
+            "min": 7.4,
+            "median": 12.3,
+            "pct_below_4_5": 0
+          },
+          "content": {
+            "words": 3100,
+            "paragraphs": 40,
+            "large_images": 0,
+            "videos": 0,
+            "canvases": 0,
+            "code_blocks": 48,
+            "tables": 0,
+            "forms_inputs": 0
+          },
+          "text_excerpt": "Authentication. All API requests require a bearer token in the Authorization header..."
+        }
+      },
+      "expect": {
+        "modes": [
+          "light"
+        ],
+        "forceInvert": false,
+        "min_contrast": 100
+      },
+      "typed": true
+    },
+    {
+      "id": "typed-grayscale",
+      "description": "Typed request: colours are distracting",
+      "input": {
+        "user_goal": "the colors on this news site distract me, can you make it black and white?",
+        "signals": {
+          "hostname": "news.example.com",
+          "path": "/",
+          "title": "Markets rally as rates hold",
+          "detected_native_tone": "light",
+          "os_prefers_dark": false,
+          "local_hour": 13,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#ffffff",
+          "body_text_color": "#111111",
+          "body_text_contrast": 18.9,
+          "dominant_backgrounds": [
+            "#ffffff"
+          ],
+          "text_contrast_sample": {
+            "count": 120,
+            "min": 11.3,
+            "median": 18.9,
+            "pct_below_4_5": 0
+          },
+          "content": {
+            "words": 1200,
+            "paragraphs": 22,
+            "large_images": 9,
+            "videos": 0,
+            "canvases": 0,
+            "code_blocks": 0,
+            "tables": 0,
+            "forms_inputs": 0
+          },
+          "text_excerpt": "Stocks rose on Tuesday after the central bank held rates steady..."
+        }
+      },
+      "expect": {
+        "modes": [
+          "auto",
+          "dark",
+          "light",
+          "sepia",
+          "oled"
+        ],
+        "min_grayscale": 60
+      },
+      "typed": true
+    },
+    {
+      "id": "typed-hinglish-warm",
+      "description": "Typed request in casual Hinglish",
+      "input": {
+        "user_goal": "raat ko padh raha hu, thoda warm aur soft kar do please",
+        "signals": {
+          "hostname": "essays.example.org",
+          "path": "/",
+          "title": "The case for slow software",
+          "detected_native_tone": "light",
+          "os_prefers_dark": false,
+          "local_hour": 21,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#fdfdfd",
+          "body_text_color": "#1a1a1a",
+          "body_text_contrast": 17.4,
+          "dominant_backgrounds": [
+            "#fdfdfd"
+          ],
+          "text_contrast_sample": {
+            "count": 120,
+            "min": 10.4,
+            "median": 17.4,
+            "pct_below_4_5": 0
+          },
+          "content": {
+            "words": 8200,
+            "paragraphs": 95,
+            "large_images": 1,
+            "videos": 0,
+            "canvases": 0,
+            "code_blocks": 0,
+            "tables": 0,
+            "forms_inputs": 0
+          },
+          "text_excerpt": "Every year our computers get faster and our software gets slower..."
+        }
+      },
+      "expect": {
+        "modes": [
+          "sepia"
+        ],
+        "forceInvert": false
+      },
+      "typed": true
+    },
+    {
+      "id": "colour-make-it-blue",
+      "description": "Typed colour request: \"make it blue\" on a light article",
+      "input": {
+        "user_goal": "make it blue",
+        "signals": {
+          "hostname": "en.wikipedia.org",
+          "path": "/",
+          "title": "Photosynthesis - Wikipedia",
+          "detected_native_tone": "light",
+          "os_prefers_dark": true,
+          "local_hour": 23,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#ffffff",
+          "body_text_color": "#202122",
+          "body_text_contrast": 16.1,
+          "dominant_backgrounds": [
+            "#ffffff"
+          ],
+          "text_contrast_sample": {
+            "count": 120,
+            "min": 9.7,
+            "median": 16.1,
+            "pct_below_4_5": 0
+          },
+          "content": {
+            "words": 6400,
+            "paragraphs": 58,
+            "large_images": 6,
+            "videos": 0,
+            "canvases": 0,
+            "code_blocks": 0,
+            "tables": 2,
+            "forms_inputs": 0
+          },
+          "text_excerpt": "Photosynthesis is a system of biological processes by which photosynthetic organisms convert light energy into chemical energy..."
+        }
+      },
+      "expect": {
+        "modes": [
+          "auto",
+          "light",
+          "dark",
+          "oled",
+          "sepia"
+        ],
+        "tint": {
+          "hue": [
+            190,
+            250
+          ],
+          "min_strength": 30
+        }
+      },
+      "typed": true
+    },
+    {
+      "id": "colour-dark-red",
+      "description": "Typed colour request: dark red theme",
+      "input": {
+        "user_goal": "I want a dark red theme",
+        "signals": {
+          "hostname": "en.wikipedia.org",
+          "path": "/",
+          "title": "Photosynthesis - Wikipedia",
+          "detected_native_tone": "light",
+          "os_prefers_dark": true,
+          "local_hour": 23,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#ffffff",
+          "body_text_color": "#202122",
+          "body_text_contrast": 16.1,
+          "dominant_backgrounds": [
+            "#ffffff"
+          ],
+          "text_contrast_sample": {
+            "count": 120,
+            "min": 9.7,
+            "median": 16.1,
+            "pct_below_4_5": 0
+          },
+          "content": {
+            "words": 6400,
+            "paragraphs": 58,
+            "large_images": 6,
+            "videos": 0,
+            "canvases": 0,
+            "code_blocks": 0,
+            "tables": 2,
+            "forms_inputs": 0
+          },
+          "text_excerpt": "Photosynthesis is a system of biological processes by which photosynthetic organisms convert light energy into chemical energy..."
+        }
+      },
+      "expect": {
+        "modes": [
+          "dark",
+          "oled"
+        ],
+        "tint": {
+          "hue": [
+            340,
+            15
+          ],
+          "min_strength": 40,
+          "dark_bg": true
+        }
+      },
+      "typed": true
+    },
+    {
+      "id": "colour-navy-white-text",
+      "description": "Typed colour request on dark docs: navy background with white text",
+      "input": {
+        "user_goal": "navy background with white text please",
+        "signals": {
+          "hostname": "docs.example.dev",
+          "path": "/",
+          "title": "API Reference | Example",
+          "detected_native_tone": "dark",
+          "os_prefers_dark": false,
+          "local_hour": 10,
+          "meta_color_scheme": null,
+          "meta_theme_color": null,
+          "body_background": "#0d1117",
+          "body_text_color": "#c9d1d9",
+          "body_text_contrast": 12.3,
+          "dominant_backgrounds": [
+            "#0d1117"
+          ],
+          "text_contrast_sample": {
+            "count": 120,
+            "min": 7.4,
+            "median": 12.3,
+            "pct_below_4_5": 0
+          },
+          "content": {
+            "words": 3100,
+            "paragraphs": 40,
+            "large_images": 0,
+            "videos": 0,
+            "canvases": 0,
+            "code_blocks": 48,
+            "tables": 0,
+            "forms_inputs": 0
+          },
+          "text_excerpt": "Authentication. All API requests require a bearer token in the Authorization header..."
+        }
+      },
+      "expect": {
+        "modes": [
+          "dark",
+          "oled",
+          "auto"
+        ],
+        "tint": {
+          "hue": [
+            205,
+            245
+          ],
+          "min_strength": 50,
+          "dark_bg": true
+        }
+      },
+      "typed": true
+    }
+  ]
+}

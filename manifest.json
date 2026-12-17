@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Dark or Un-Dark Themer",
+  "version": "1.3.0",
+  "description": "Smart Dark, OLED Black, Warm Read and Un-Dark for any website, plus AI Page Repair and AI ad hiding: an LLM streams safe, validated fixes for whatever the theme broke and decides which elements are ads.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://api.openai.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "http://localhost:11434/*",
+    "http://127.0.0.1:11434/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Dark or Un-Dark Themer",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "shared/theme-engine.js",
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "commands": {
+    "cycle-theme": {
+      "suggested_key": {
+        "default": "Alt+Shift+D",
+        "mac": "Alt+Shift+D"
+      },
+      "description": "Cycle theme mode on the current website (Original -> Smart Dark -> Un-Dark Light)"
+    }
+  }
+}

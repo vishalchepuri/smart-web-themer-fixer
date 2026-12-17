@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dark or Un-Dark Themer</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body data-accent="auto">
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Logo" class="brand-icon" />
+        <div>
+          <h1 class="brand-title">Dark or Un-Dark</h1>
+          <p class="brand-sub">Adaptive Web Themer</p>
+        </div>
+      </div>
+      <span class="kbd-hint" title="Keyboard shortcut to cycle theme">Alt+Shift+D</span>
+    </header>
+
+    <section class="site-card" id="siteCard">
+      <div class="site-row">
+        <div class="site-info">
+          <span class="site-label">Current Site</span>
+          <div class="site-host-wrap">
+            <span class="site-host" id="siteHost">Loading...</span>
+            <span class="tone-pill" id="tonePill" hidden>Light</span>
+          </div>
+        </div>
+        <button class="quick-flip-btn" id="quickFlipBtn" type="button" hidden>
+          <span id="quickFlipIcon"></span>
+          <span id="quickFlipLabel">Flip</span>
+        </button>
+      </div>
+      <p class="site-note" id="siteNote"></p>
+    </section>
+
+    <section class="panel ai-panel" id="aiPanel">
+      <div class="panel-header">
+        <span class="panel-title">&#10024; AI Assistant</span>
+        <button class="text-btn" id="aiSettingsBtn" type="button" aria-expanded="false">Settings</button>
+      </div>
+
+      <div class="ai-settings" id="aiSettings" hidden>
+        <label class="ai-field">
+          <span>Provider</span>
+          <select id="aiProvider">
+            <option value="openai">OpenAI (ChatGPT API)</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="ollama">Ollama (local)</option>
+          </select>
+        </label>
+        <label class="ai-field">
+          <span>Model</span>
+          <input id="aiModel" list="aiModelList" placeholder="gpt-6-luna" spellcheck="false" />
+          <datalist id="aiModelList">
+            <option value="gpt-6-luna"></option>
+            <option value="gpt-4o-mini"></option>
+            <option value="gpt-5.4-nano"></option>
+            <option value="gemini-3.5-flash-lite"></option>
+            <option value="gemini-3.5-flash"></option>
+            <option value="gemini-3.1-flash-lite"></option>
+            <option value="gemini-flash-latest"></option>
+            <option value="llama3.2"></option>
+            <option value="qwen2.5:3b"></option>
+          </datalist>
+        </label>
+        <label class="ai-field" id="aiKeyRow">
+          <span>API key</span>
+          <input id="aiKey" type="password" placeholder="Paste key from platform.openai.com/api-keys" spellcheck="false" autocomplete="off" />
+        </label>
+        <label class="ai-field" id="aiOllamaRow" hidden>
+          <span>Ollama URL</span>
+          <input id="aiOllamaUrl" placeholder="http://localhost:11434" spellcheck="false" />
+        </label>
+        <div class="ai-settings-foot">
+          <small>Stored only in this browser (chrome.storage.local).</small>
+          <button class="text-btn" id="aiSaveBtn" type="button">Save</button>
+        </div>
+      </div>
+
+      <div class="ai-tabs" role="tablist">
+        <button class="ai-tab active" id="aiTabRepair" type="button" role="tab">Repair page</button>
+        <button class="ai-tab" id="aiTabAds" type="button" role="tab">Hide ads</button>
+        <button class="ai-tab" id="aiTabTheme" type="button" role="tab">Suggest theme</button>
+      </div>
+
+      <div id="aiRepairPane">
+        <p class="ai-hint">Finds text, boxes, icons and borders that the current theme broke, and asks the AI for safe CSS fixes.</p>
+        <div class="ai-ask-row">
+          <button class="ai-ask-btn wide" id="aiRepairBtn" type="button">&#128295; Scan &amp; repair this page</button>
+        </div>
+      </div>
+
+      <div id="aiAdsPane" hidden>
+        <label class="toggle-row ai-toggle">
+          <span class="toggle-text">
+            <span>Hide common ads on this site</span>
+            <small>Built-in list, no AI needed. On YouTube it also clicks "Skip ad".</small>
+          </span>
+          <input type="checkbox" id="aiBuiltinAds" />
+        </label>
+        <div class="ai-ask-row">
+          <button class="ai-ask-btn wide" id="aiAdsBtn" type="button">&#128683; Find ads with AI</button>
+        </div>
+        <p class="ai-ads-counter" id="aiAdsCounter" hidden>0 ads hidden on this page</p>
+      </div>
+
+      <div id="aiThemePane" hidden>
+        <div class="ai-ask-row">
+          <textarea id="aiGoal" rows="2" maxlength="300" placeholder="Tell the AI what you want, e.g. &quot;make this easier on my eyes but keep photos bright&quot;"></textarea>
+          <button class="ai-ask-btn" id="aiAskBtn" type="button">Ask AI</button>
+        </div>
+        <div class="ai-chips" aria-label="Quick ideas">
+          <button class="ai-chip" type="button" data-goal="Make this page comfortable to read.">Comfortable reading</button>
+          <button class="ai-chip" type="button" data-goal="Reduce eye strain, it is late at night.">Night-time</button>
+          <button class="ai-chip" type="button" data-goal="Match my operating system's light/dark preference.">Match my OS</button>
+          <button class="ai-chip" type="button" data-goal="Fix low-contrast or hard-to-read text.">Fix low contrast</button>
+          <button class="ai-chip" type="button" data-goal="Save battery on my OLED laptop screen.">Save OLED battery</button>
+        </div>
+      </div>
+
+      <p class="ai-status" id="aiStatus"></p>
+      <pre class="ai-stream" id="aiStream" hidden></pre>
+
+      <div class="ai-result" id="aiRepairResult" hidden>
+        <div class="ai-score" id="aiScore"></div>
+        <p class="ai-summary" id="aiRepairSummary"></p>
+        <ul class="ai-fixes" id="aiFixes"></ul>
+        <div class="ai-result-foot">
+          <button class="text-btn" id="aiUndoBtn" type="button">Undo</button>
+          <button class="ai-apply-btn" id="aiKeepBtn" type="button">Keep fixes for this site</button>
+        </div>
+      </div>
+
+      <div class="ai-result" id="aiAdsResult" hidden>
+        <div class="ai-score" id="aiAdsScore"></div>
+        <p class="ai-summary" id="aiAdsSummary"></p>
+        <ul class="ai-fixes" id="aiAdsList"></ul>
+        <div class="ai-result-foot">
+          <button class="text-btn" id="aiAdsUndoBtn" type="button">Undo</button>
+          <button class="ai-apply-btn" id="aiAdsKeepBtn" type="button">Keep hidden on this site</button>
+        </div>
+      </div>
+
+      <div class="ai-saved" id="aiAdsSaved" hidden>
+        <span id="aiAdsSavedText">4 elements hidden by AI on this site</span>
+        <button class="text-btn danger" id="aiAdsSavedRemove" type="button">Show again</button>
+      </div>
+
+      <div class="ai-saved" id="aiSaved" hidden>
+        <span id="aiSavedText">3 AI fixes saved for this site</span>
+        <button class="text-btn danger" id="aiSavedRemove" type="button">Remove</button>
+      </div>
+
+      <div class="ai-result" id="aiResult" hidden>
+        <div class="ai-result-head">
+          <span class="ai-mode-chip" id="aiModeChip">Smart Dark</span>
+          <span class="ai-conf" id="aiConf">92%</span>
+          <span class="ai-cat" id="aiCat">article</span>
+        </div>
+        <p class="ai-summary" id="aiSummary"></p>
+        <ul class="ai-reasons" id="aiReasons"></ul>
+        <ul class="ai-issues" id="aiIssues"></ul>
+        <div class="ai-result-foot">
+          <small id="aiMeta"></small>
+          <button class="ai-apply-btn" id="aiApplyBtn" type="button">Apply to this site</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="scope-tabs" role="tablist" aria-label="Rule scope">
+      <button class="scope-tab active" id="scopeSiteBtn" type="button" role="tab" aria-selected="true">
+        <span>This Site</span>
+        <span class="override-dot" id="overrideDot" hidden title="Custom rule active"></span>
+      </button>
+      <button class="scope-tab" id="scopeGlobalBtn" type="button" role="tab" aria-selected="false">
+        <span>All Sites (Global)</span>
+      </button>
+    </div>
+
+    <section class="modes-section">
+      <div class="modes-grid" id="modesGrid">
+        <button class="mode-card" data-mode="auto" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" opacity="0.25" />
+          </svg>
+          <span>Original</span>
+        </button>
+
+        <button class="mode-card" data-mode="dark" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+          </svg>
+          <span>Smart Dark</span>
+        </button>
+
+        <button class="mode-card" data-mode="oled" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <path d="M9 9l6 6M15 9l-6 6" />
+          </svg>
+          <span>OLED Black</span>
+        </button>
+
+        <button class="mode-card" data-mode="light" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <span>Un-Dark</span>
+        </button>
+
+        <button class="mode-card" data-mode="sepia" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+          </svg>
+          <span>Warm Read</span>
+        </button>
+      </div>
+      <p class="mode-desc" id="modeDesc">Keep the website in its native colors</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Fine-Tune Filters</span>
+        <button class="text-btn" id="resetBtn" type="button">Reset</button>
+      </div>
+
+      <div class="slider-list">
+        <label class="slider-row">
+          <span class="slider-label">Brightness</span>
+          <input type="range" id="brightnessRange" min="50" max="150" value="100" />
+          <span class="slider-val" id="brightnessVal">100%</span>
+        </label>
+
+        <label class="slider-row">
+          <span class="slider-label">Contrast</span>
+          <input type="range" id="contrastRange" min="50" max="150" value="100" />
+          <span class="slider-val" id="contrastVal">100%</span>
+        </label>
+
+        <label class="slider-row">
+          <span class="slider-label">Warmth</span>
+          <input type="range" id="sepiaRange" min="0" max="100" value="0" />
+          <span class="slider-val" id="sepiaVal">0%</span>
+        </label>
+
+        <label class="slider-row">
+          <span class="slider-label">Grayscale</span>
+          <input type="range" id="grayscaleRange" min="0" max="100" value="0" />
+          <span class="slider-val" id="grayscaleVal">0%</span>
+        </label>
+
+        <label class="slider-row" title="Colour theme: the background colour you want to see">
+          <span class="slider-label tint-label">Colour <input type="color" id="tintColor" value="#3b82f6" /></span>
+          <input type="range" id="tintRange" min="0" max="100" value="0" />
+          <span class="slider-val" id="tintVal">off</span>
+        </label>
+      </div>
+
+      <label class="toggle-row" title="Invert colors even if automatic detection says the page already matches the target tone">
+        <span class="toggle-text">
+          <span>Force Invert</span>
+          <small>Override auto dark/light detection</small>
+        </span>
+        <input type="checkbox" id="forceInvertCheck" />
+      </label>
+    </section>
+
+    <section class="panel rules-panel">
+      <button class="rules-toggle" id="rulesToggleBtn" type="button" aria-expanded="false">
+        <span>Saved Site Rules (<span id="rulesCount">0</span>)</span>
+        <span class="chevron" id="rulesChevron">&#9662;</span>
+      </button>
+      <div class="rules-body" id="rulesBody" hidden>
+        <div class="rules-list" id="rulesList"></div>
+        <div class="rules-footer" id="rulesFooter" hidden>
+          <button class="text-btn danger" id="clearAllRulesBtn" type="button">Clear All Site Rules</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="shared/theme-engine.js"></script>
+  <script src="shared/ai-advisor.js"></script>
+  <script src="shared/ai-repair.js"></script>
+  <script src="shared/ai-ads.js"></script>
+  <!-- Optional, git-ignored: your own default provider/key (see config.local.example.js) -->
+  <script src="config.local.js"></script>
+  <script src="popup.js"></script>
+  <script src="popup-ai.js"></script>
+</body>
+</html>
